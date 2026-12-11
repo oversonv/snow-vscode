@@ -1,0 +1,5 @@
+scripts/claude-launch.c -> termux-build/packages/vscodroid-shims/claude-launch.c
+scripts/cond-clockwait.c -> termux-build/packages/vscodroid-shims/cond-clockwait.c
+scripts/move-noreplace.c -> termux-build/packages/vscodroid-shims/move-noreplace.c
+scripts/seccomp-shim.c -> termux-build/packages/vscodroid-shims/seccomp-shim.c
+scripts/selfexe-shim.c -> termux-build/packages/vscodroid-shims/selfexe-shim.c
