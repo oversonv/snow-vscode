@@ -1,0 +1,154 @@
+name: Build bionic full APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  TERMUX_PACKAGES_SHA: e85c143e1d1ab8cb34012f9d3ef717461af00fee
+  NDK_VERSION: "27.2.12479018"
+
+jobs:
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Clone pinned termux-packages
+        run: |
+          git clone https://github.com/termux/termux-packages.git .build/termux-packages
+          git -C .build/termux-packages checkout "$TERMUX_PACKAGES_SHA"
+
+      - name: Apply prefix patches
+        run: bash termux-build/apply-patches.sh
+
+      - name: Compute dependency closure
+        run: |
+          mkdir -p .build/output
+          python3 termux-build/compute-closure.py .build/termux-packages termux-build/packages-seed.txt .build/output/build-list.txt > .build/output/closure.txt
+          diff -u termux-build/packages.txt .build/output/closure.txt || { echo "ERROR: closure drifted from termux-build/packages.txt; recompute and commit" >&2; exit 1; }
+
+      - name: Build packages
+        run: bash termux-build/build-packages.sh
+
+      - name: Assemble bootstrap
+        run: bash termux-build/generate-bootstrap.sh
+
+      - name: Upload bootstrap
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bootstrap-aarch64
+          path: |
+            .build/output/bootstrap-aarch64.zip
+            .build/output/bootstrap.marker
+          retention-days: 7
+
+  apk:
+    needs: packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check debug keystore secrets
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+          DEBUG_KEYSTORE_PASSWORD: ${{ secrets.DEBUG_KEYSTORE_PASSWORD }}
+          DEBUG_KEYALIAS: ${{ secrets.DEBUG_KEYALIAS }}
+          DEBUG_KEY_PASSWORD: ${{ secrets.DEBUG_KEY_PASSWORD }}
+        run: |
+          missing=0
+          for name in DEBUG_KEYSTORE_B64 DEBUG_KEYSTORE_PASSWORD DEBUG_KEYALIAS DEBUG_KEY_PASSWORD; do
+            eval "value=\$$name"
+            if [ -z "$value" ]; then echo "ERROR: repository secret ${name} is not set (run the 'Generate debug keystore' workflow first)" >&2; missing=1; fi
+          done
+          [ "$missing" -eq 0 ] || exit 1
+
+      - name: Decode debug keystore
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+          DEBUG_KEYSTORE_PASSWORD: ${{ secrets.DEBUG_KEYSTORE_PASSWORD }}
+          DEBUG_KEYALIAS: ${{ secrets.DEBUG_KEYALIAS }}
+          DEBUG_KEY_PASSWORD: ${{ secrets.DEBUG_KEY_PASSWORD }}
+        run: |
+          printf '%s' "$DEBUG_KEYSTORE_B64" | base64 -d > android/debug.keystore
+          echo "DEBUG_KEYSTORE_PATH=$PWD/android/debug.keystore" >> "$GITHUB_ENV"
+          echo "DEBUG_KEYSTORE_PASSWORD=$DEBUG_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "DEBUG_KEYALIAS=$DEBUG_KEYALIAS" >> "$GITHUB_ENV"
+          echo "DEBUG_KEY_PASSWORD=$DEBUG_KEY_PASSWORD" >> "$GITHUB_ENV"
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: "17"
+          distribution: "temurin"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+
+      - name: Set up NDK
+        run: |
+          sdkmanager "ndk;${NDK_VERSION}" --channel=0
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - name: Download bootstrap
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: bootstrap-aarch64
+          path: ${{ runner.temp }}/bootstrap
+
+      - name: Embed bootstrap into assets
+        run: |
+          cp "${{ runner.temp }}/bootstrap/bootstrap-aarch64.zip" android/app/src/main/assets/bootstrap-aarch64.zip
+          cp "${{ runner.temp }}/bootstrap/bootstrap.marker" android/app/src/main/assets/bootstrap.marker
+          ls -la android/app/src/main/assets/bootstrap-aarch64.zip
+
+      - name: Fetch Code - OSS server
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/fetch-vscode-oss.sh
+
+      - name: Copy server into assets
+        run: bash scripts/package-assets.sh
+
+      - name: Build NLS bundles
+        run: python3 scripts/build-nls-bundles.py
+
+      - name: Record Node runtime version for addon pairing
+        run: |
+          mkdir -p android/app/src/main/jniLibs/arm64-v8a
+          printf '24.18.0\n' > android/app/src/main/jniLibs/arm64-v8a/.libnode-version
+
+      - name: Build native addons
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_NDK_HOME }}
+        run: bash scripts/build-native-addons.sh
+
+      - name: Verify debug keystore
+        run: |
+          keytool -list -keystore android/debug.keystore -storepass "$DEBUG_KEYSTORE_PASSWORD" -alias "$DEBUG_KEYALIAS" > /dev/null || { echo "ERROR: store password or alias rejected by keystore" >&2; exit 1; }
+          keytool -certreq -keystore android/debug.keystore -storepass "$DEBUG_KEYSTORE_PASSWORD" -alias "$DEBUG_KEYALIAS" -keypass "$DEBUG_KEY_PASSWORD" -file /tmp/request.csr > /dev/null || { echo "ERROR: key password rejected by keystore" >&2; exit 1; }
+          echo "Keystore verified: store password, alias and key password all accepted."
+
+      - name: Assemble debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-configuration-cache
+
+      - name: Upload bionic full APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vscodroid-bionic-full-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          retention-days: 14

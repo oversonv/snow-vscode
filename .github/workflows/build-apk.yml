@@ -1,0 +1,89 @@
+name: Build debug APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  NDK_VERSION: "27.2.12479018"
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check debug keystore secrets
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+          DEBUG_KEYSTORE_PASSWORD: ${{ secrets.DEBUG_KEYSTORE_PASSWORD }}
+          DEBUG_KEYALIAS: ${{ secrets.DEBUG_KEYALIAS }}
+          DEBUG_KEY_PASSWORD: ${{ secrets.DEBUG_KEY_PASSWORD }}
+        run: |
+          missing=0
+          for name in DEBUG_KEYSTORE_B64 DEBUG_KEYSTORE_PASSWORD DEBUG_KEYALIAS DEBUG_KEY_PASSWORD; do
+            eval "value=\$$name"
+            if [ -z "$value" ]; then echo "ERROR: repository secret ${name} is not set (run the 'Generate debug keystore' workflow first)" >&2; missing=1; fi
+          done
+          [ "$missing" -eq 0 ] || exit 1
+
+      - name: Decode debug keystore
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+          DEBUG_KEYSTORE_PASSWORD: ${{ secrets.DEBUG_KEYSTORE_PASSWORD }}
+          DEBUG_KEYALIAS: ${{ secrets.DEBUG_KEYALIAS }}
+          DEBUG_KEY_PASSWORD: ${{ secrets.DEBUG_KEY_PASSWORD }}
+        run: |
+          printf '%s' "$DEBUG_KEYSTORE_B64" | base64 -d > android/debug.keystore
+          echo "DEBUG_KEYSTORE_PATH=$PWD/android/debug.keystore" >> "$GITHUB_ENV"
+          echo "DEBUG_KEYSTORE_PASSWORD=$DEBUG_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "DEBUG_KEYALIAS=$DEBUG_KEYALIAS" >> "$GITHUB_ENV"
+          echo "DEBUG_KEY_PASSWORD=$DEBUG_KEY_PASSWORD" >> "$GITHUB_ENV"
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: "17"
+          distribution: "temurin"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+
+      - name: Set up NDK
+        run: |
+          sdkmanager "ndk;${NDK_VERSION}" --channel=0
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - name: Validate shell and Python
+        run: |
+          for script in termux-build/*.sh; do bash -n "$script" || { echo "ERROR: syntax failure in $script" >&2; exit 1; }; done
+          python3 -m py_compile termux-build/compute-closure.py || { echo "ERROR: compute-closure.py does not compile" >&2; exit 1; }
+
+      - name: Verify debug keystore
+        run: |
+          keytool -list -keystore android/debug.keystore -storepass "$DEBUG_KEYSTORE_PASSWORD" -alias "$DEBUG_KEYALIAS" > /dev/null || { echo "ERROR: store password or alias rejected by keystore" >&2; exit 1; }
+          keytool -certreq -keystore android/debug.keystore -storepass "$DEBUG_KEYSTORE_PASSWORD" -alias "$DEBUG_KEYALIAS" -keypass "$DEBUG_KEY_PASSWORD" -file /tmp/request.csr > /dev/null || { echo "ERROR: key password rejected by keystore" >&2; exit 1; }
+          echo "Keystore verified: store password, alias and key password all accepted."
+
+      - name: Assemble debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug -Pvscodroid.stubAssets=true --no-configuration-cache
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vscodroid-bionic-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          retention-days: 30
