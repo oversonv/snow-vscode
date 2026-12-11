@@ -1,0 +1,119 @@
+name: Build all Termux packages and publish repo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  TERMUX_PACKAGES_SHA: e85c143e1d1ab8cb34012f9d3ef717461af00fee
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ["a-b", "c-d", "e-h", "i-l", "m-o", "p-r", "s", "t-z"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Clone pinned termux-packages
+        run: |
+          git clone https://github.com/termux/termux-packages.git .build/termux-packages
+          git -C .build/termux-packages checkout "$TERMUX_PACKAGES_SHA"
+
+      - name: Apply prefix patches
+        run: bash termux-build/apply-patches.sh
+
+      - name: Select chunk packages
+        run: |
+          mkdir -p .build/output
+          python3 - <<'PYEOF'
+          import os
+          from pathlib import Path
+          chunk = os.environ["CHUNK"]
+          lo, hi = chunk.split("-") if "-" in chunk else (chunk, chunk)
+          root = Path(".build/termux-packages/packages")
+          names = sorted(
+              d.name for d in root.iterdir()
+              if d.is_dir() and (d / "build.sh").is_file() and lo <= d.name[0] <= hi
+          )
+          Path(".build/output/requested.txt").write_text("\n".join(names) + "\n")
+          print(f"chunk {chunk}: {len(names)} packages")
+          PYEOF
+        env:
+          CHUNK: ${{ matrix.chunk }}
+
+      - name: Build chunk packages
+        run: |
+          . termux-build/prefix.env
+          docker run --rm --privileged --device /dev/fuse \
+            --volume "$PWD/.build/termux-packages:/home/builder/termux-packages" \
+            --volume "$PWD/.build/output:/output" \
+            ghcr.io/termux/package-builder \
+            bash -c 'cd /home/builder/termux-packages && HOME=/home/builder TERMUX_TOPDIR=/home/builder/.termux-build ./build-package.sh -a aarch64 -o /output $(cat /output/requested.txt)' \
+            || { echo "ERROR: chunk build failed (see log); continuing to upload partial debs" >&2; }
+
+      - name: Upload chunk debs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: debs-${{ matrix.chunk }}
+          path: .build/output/*.deb
+          retention-days: 7
+          if-no-files-found: warn
+
+  publish:
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download all debs
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: debs-*
+          path: .build/output
+          merge-multiple: true
+
+      - name: Import repo signing key
+        env:
+          REPO_GPG_SECRET_KEY_B64: ${{ secrets.REPO_GPG_SECRET_KEY_B64 }}
+        run: |
+          if [ -z "$REPO_GPG_SECRET_KEY_B64" ]; then echo "ERROR: secret REPO_GPG_SECRET_KEY_B64 is not set" >&2; exit 1; fi
+          mkdir -p "$RUNNER_TEMP/gnupg" && chmod 700 "$RUNNER_TEMP/gnupg"
+          printf '%s' "$REPO_GPG_SECRET_KEY_B64" | base64 -d > "$RUNNER_TEMP/repo-signing.key"
+          GNUPGHOME="$RUNNER_TEMP/gnupg" gpg --batch --pinentry-mode loopback --passphrase '' --import "$RUNNER_TEMP/repo-signing.key" || { echo "ERROR: signing key import failed" >&2; exit 1; }
+          echo "GNUPGHOME=$RUNNER_TEMP/gnupg" >> "$GITHUB_ENV"
+          echo "REPO_SIGNING_KEY=$RUNNER_TEMP/repo-signing.key" >> "$GITHUB_ENV"
+          ls .build/output/*.deb | wc -l
+
+      - name: Build signed apt repository
+        run: bash termux-build/build-repo.sh
+
+      - name: Publish gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -rf publish && mkdir publish && cd publish
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan gh-pages
+          cp -r ../.build/apt-repo/. .
+          git add -A
+          git commit -q -m "apt repo all packages $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages || { echo "ERROR: gh-pages push failed" >&2; exit 1; }
+          echo "Repository published: https://oversonv.github.io/vscodroid-bionic-build/"

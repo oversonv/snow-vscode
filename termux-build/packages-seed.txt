@@ -1,0 +1,15 @@
+apt
+bash
+ca-certificates
+dpkg
+git
+libzmq
+make
+nodejs-lts
+openssh
+openssl
+python
+ripgrep
+termux-exec
+termux-tools
+tmux
