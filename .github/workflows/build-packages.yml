@@ -1,0 +1,62 @@
+name: Build packages and bootstrap
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "termux-build/**"
+      - ".github/workflows/build-packages.yml"
+
+permissions:
+  contents: read
+
+env:
+  TERMUX_PACKAGES_SHA: e85c143e1d1ab8cb34012f9d3ef717461af00fee
+
+jobs:
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Clone pinned termux-packages
+        run: |
+          git clone https://github.com/termux/termux-packages.git .build/termux-packages
+          git -C .build/termux-packages checkout "$TERMUX_PACKAGES_SHA"
+
+      - name: Apply prefix patches
+        run: bash termux-build/apply-patches.sh
+
+      - name: Compute dependency closure
+        run: |
+          mkdir -p .build/output
+          python3 termux-build/compute-closure.py .build/termux-packages termux-build/packages-seed.txt > .build/output/closure.txt
+          diff -u termux-build/packages.txt .build/output/closure.txt || { echo "ERROR: closure drifted from termux-build/packages.txt; recompute and commit" >&2; exit 1; }
+
+      - name: Build packages
+        run: bash termux-build/build-packages.sh
+
+      - name: Build signed apt repository
+        env:
+          REPO_SIGNING_KEY: ${{ runner.temp }}/repo-signing.key
+        run: |
+          if [ -z "${{ secrets.REPO_GPG_SECRET_KEY_B64 }}" ]; then echo "ERROR: secret REPO_GPG_SECRET_KEY_B64 is not set" >&2; exit 1; fi
+          printf '%s' "${{ secrets.REPO_GPG_SECRET_KEY_B64 }}" | base64 -d > "$REPO_SIGNING_KEY"
+          bash termux-build/build-repo.sh
+
+      - name: Generate bootstrap
+        run: bash termux-build/generate-bootstrap.sh
+
+      - name: Upload packages and bootstrap
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: termux-packages-aarch64
+          path: |
+            .build/output/*.deb
+            .build/output/bootstrap-aarch64.zip
+            .build/output/bootstrap-aarch64.zip.sha256
+          retention-days: 30

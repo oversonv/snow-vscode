@@ -1,0 +1,25 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -eu
+HOME_DIR="${HOME:?HOME is not set}"
+STORAGE_DIR="$HOME_DIR/storage"
+ROOT="/storage/emulated/0"
+if [ ! -d "$ROOT" ]; then
+  echo "ERROR: $ROOT not readable; grant All files access in VSCodroid Bionic settings first" >&2
+  exit 1
+fi
+mkdir -p "$STORAGE_DIR"
+make_link() {
+  local name="$1"
+  local target="$2"
+  if [ -d "$ROOT/$target" ]; then
+    ln -sfn "$ROOT/$target" "$STORAGE_DIR/$name" || { echo "ERROR: failed to link $name" >&2; exit 1; }
+  fi
+}
+make_link shared "."
+make_link downloads Download
+make_link dcim DCIM
+make_link pictures Pictures
+make_link music Music
+make_link movies Movies
+echo "Storage links ready in $STORAGE_DIR"
+ls -la "$STORAGE_DIR"
