@@ -1,0 +1,1072 @@
+{
+  "channel": "snowpkg",
+  "format": 2,
+  "generated_at": "2026-12-13T18:50:43.803833+00:00",
+  "packages": [
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "ncurses"
+      ],
+      "entrypoints": [
+        "payload/bin/aafire",
+        "payload/bin/aainfo",
+        "payload/bin/aalib-config",
+        "payload/bin/aasavefont",
+        "payload/bin/aatest"
+      ],
+      "filename": "packages/aalib_1.4rc5-13_aarch64.spkg",
+      "license": "LGPL-2.0",
+      "maintainer_scripts": [],
+      "name": "aalib",
+      "sha256": "a07bc4601c678f8d09b5aadbdd97e21e66a3d332202ad6d22c08e9de8b287202",
+      "size": 117895,
+      "version": "1.4rc5-13"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "fmt",
+        "libc++",
+        "libexpat",
+        "libpng",
+        "libzopfli",
+        "zlib"
+      ],
+      "entrypoints": [
+        "payload/bin/aapt",
+        "payload/bin/zipalign"
+      ],
+      "filename": "packages/aapt_16.0.0.4-4_aarch64.spkg",
+      "license": "Apache-2.0",
+      "maintainer_scripts": [],
+      "name": "aapt",
+      "sha256": "f0328c765093290a2a34e8e461a47214b6dee75e4d6e0e842c3a228bb675220b",
+      "size": 533575,
+      "version": "16.0.0.4-4"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "abseil-cpp",
+        "fmt",
+        "libc++",
+        "libexpat",
+        "libpng",
+        "libprotobuf",
+        "libzopfli",
+        "zlib"
+      ],
+      "entrypoints": [
+        "payload/bin/aapt2"
+      ],
+      "filename": "packages/aapt2_16.0.0.4-4_aarch64.spkg",
+      "license": "Apache-2.0",
+      "maintainer_scripts": [],
+      "name": "aapt2",
+      "sha256": "dfcf8a019d7f22505d2bbf28c14b967a8e83731cff66f9e50a2c8da017267741",
+      "size": 1130497,
+      "version": "16.0.0.4-4"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "dvtm"
+      ],
+      "entrypoints": [
+        "payload/bin/abduco"
+      ],
+      "filename": "packages/abduco_0.6-4_aarch64.spkg",
+      "license": "ISC",
+      "maintainer_scripts": [],
+      "name": "abduco",
+      "sha256": "d58905a27688985fe06cc7f24f1fbebf0f2542815a1da8cc8c4068d56cadf324",
+      "size": 11045,
+      "version": "0.6-4"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "libandroid-support",
+        "ncurses",
+        "readline"
+      ],
+      "entrypoints": [
+        "payload/bin/abook"
+      ],
+      "filename": "packages/abook_0.6.2-1_aarch64.spkg",
+      "license": "GPL-2.0",
+      "maintainer_scripts": [],
+      "name": "abook",
+      "sha256": "1cbe3735702c3cbcd5828faf6cb92e40dccded52a993fae44bb4dc7a2ab4d453",
+      "size": 52120,
+      "version": "0.6.2-1"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "libblkid",
+        "util-linux"
+      ],
+      "entrypoints": [
+        "payload/bin/abootimg",
+        "payload/bin/abootimg-pack-initrd",
+        "payload/bin/abootimg-unpack-initrd"
+      ],
+      "filename": "packages/abootimg_0.6-3_aarch64.spkg",
+      "license": "GPL-2.0",
+      "maintainer_scripts": [],
+      "name": "abootimg",
+      "sha256": "d8ee3faeb66948de62d108f52b9bef18500617a9fa90d1bc7be0832d01e37438",
+      "size": 8579,
+      "version": "0.6-3"
+    },
+    {
+      "architecture": "all",
+      "dependencies": [
+        "perl"
+      ],
+      "entrypoints": [
+        "payload/bin/ack"
+      ],
+      "filename": "packages/ack-grep_3.10.0_all.spkg",
+      "license": "Artistic-License-2.0",
+      "maintainer_scripts": [],
+      "name": "ack-grep",
+      "sha256": "631111f0543c94faf541ee8988d2540a7ab1da03dfb306b91186a716841b69d4",
+      "size": 43321,
+      "version": "3.10.0"
+    },
+    {
+      "architecture": "all",
+      "dependencies": [
+        "dash"
+      ],
+      "entrypoints": [
+        "payload/bin/acr",
+        "payload/bin/acr-cat",
+        "payload/bin/acr-install",
+        "payload/bin/acr-sh",
+        "payload/bin/acr-wrap",
+        "payload/bin/amr"
+      ],
+      "filename": "packages/acr_2.2.8-1_all.spkg",
+      "license": "GPL-2.0",
+      "maintainer_scripts": [],
+      "name": "acr",
+      "sha256": "bcad28f60ac706a70960aef721d26dfd542c2c49f0c3c830b2649b29ba9ef54c",
+      "size": 56260,
+      "version": "2.2.8-1"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "libc++"
+      ],
+      "entrypoints": [],
+      "filename": "packages/ada_4.1.1_aarch64.spkg",
+      "license": "Apache-2.0, MIT",
+      "maintainer_scripts": [],
+      "name": "ada",
+      "sha256": "38704d9eb327b77bc342eb3d6cc7998324524be38dffff0a46cb5452aa73de7e",
+      "size": 357275,
+      "version": "4.1.1"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [],
+      "entrypoints": [
+        "payload/bin/admsCheck",
+        "payload/bin/admsXml"
+      ],
+      "filename": "packages/adms_2.3.7-1_aarch64.spkg",
+      "license": "GPL-3.0",
+      "maintainer_scripts": [],
+      "name": "adms",
+      "sha256": "14214cdb0c1761aad9906252e197f91dcddd1f53ee77dda853f28a78f35c4f00",
+      "size": 180833,
+      "version": "2.3.7-1"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [],
+      "entrypoints": [
+        "payload/bin/aerc",
+        "payload/bin/carddav-query"
+      ],
+      "filename": "packages/aerc_0.22.1_aarch64.spkg",
+      "license": "MIT",
+      "maintainer_scripts": [],
+      "name": "aerc",
+      "sha256": "e02fd8179574e6901c820d8b6772a62bc93a4454833655796542488d1853e317",
+      "size": 6034195,
+      "version": "0.22.1"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [],
+      "entrypoints": [
+        "payload/bin/agate"
+      ],
+      "filename": "packages/agate_3.3.25_aarch64.spkg",
+      "license": "MIT, Apache-2.0",
+      "maintainer_scripts": [],
+      "name": "agate",
+      "sha256": "afe3888f138f1454d511a79300683d8900387534f516efe6e313cf27814ded0c",
+      "size": 897220,
+      "version": "3.3.25"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [],
+      "entrypoints": [
+        "payload/bin/age",
+        "payload/bin/age-inspect",
+        "payload/bin/age-keygen"
+      ],
+      "filename": "packages/age_1:1.4.0_aarch64.spkg",
+      "license": "BSD 3-Clause",
+      "maintainer_scripts": [],
+      "name": "age",
+      "sha256": "5ff12048f2ca1157fed6e8cac8a194392d13aa598951225380a571f253d223c2",
+      "size": 2382567,
+      "version": "1:1.4.0"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [],
+      "entrypoints": [
+        "payload/bin/agg"
+      ],
+      "filename": "packages/agg_1.9.0_aarch64.spkg",
+      "license": "Apache-2.0",
+      "maintainer_scripts": [],
+      "name": "agg",
+      "sha256": "882ca2107e1fab1caa419c6274dddad16803d7a9b2052d231b55e073a45ee490",
+      "size": 5474313,
+      "version": "1.9.0"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [],
+      "entrypoints": [
+        "payload/bin/aha"
+      ],
+      "filename": "packages/aha_0.5.1-2_aarch64.spkg",
+      "license": "Mozilla-1.1, LGPL-2.0-or-later",
+      "maintainer_scripts": [],
+      "name": "aha",
+      "sha256": "a543d82ea347d719da6457b7a06f4b1a9ea936faf741bcee45200c072f3dfeab",
+      "size": 28579,
+      "version": "0.5.1-2"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [],
+      "entrypoints": [
+        "payload/bin/aichat"
+      ],
+      "filename": "packages/aichat_0.30.0-1_aarch64.spkg",
+      "license": "Apache-2.0,MIT",
+      "maintainer_scripts": [],
+      "name": "aichat",
+      "sha256": "f627ba1142c4d523be222ccb7d4ecb08191e8aad06f3e3954f6a8c6f23d858ae",
+      "size": 4529651,
+      "version": "0.30.0-1"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "fmt",
+        "googletest",
+        "libc++",
+        "libexpat",
+        "libpng",
+        "libzopfli",
+        "zlib"
+      ],
+      "entrypoints": [
+        "payload/bin/aidl"
+      ],
+      "filename": "packages/aidl_16.0.0.4-4_aarch64.spkg",
+      "license": "Apache-2.0",
+      "maintainer_scripts": [],
+      "name": "aidl",
+      "sha256": "6570ce9b9eb89caf8e7e59046689d9099a44f02c849247a9142f6d0ec1e84608",
+      "size": 565440,
+      "version": "16.0.0.4-4"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [],
+      "entrypoints": [
+        "payload/bin/air"
+      ],
+      "filename": "packages/air_1.67.5_aarch64.spkg",
+      "license": "GPL-3.0",
+      "maintainer_scripts": [],
+      "name": "air",
+      "sha256": "3bf3ea8b9dbb5995fcfdeb55fee2813fa55af2e971037dd2c39a84879259e96d",
+      "size": 2800414,
+      "version": "1.67.5"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "resolv-conf"
+      ],
+      "entrypoints": [],
+      "filename": "packages/c-ares_1.34.9_aarch64.spkg",
+      "license": "MIT",
+      "maintainer_scripts": [],
+      "name": "c-ares",
+      "sha256": "c9112f58e590379af6ad412f6faa9ee06ff3fb51f15a04fa805788e085513147",
+      "size": 217306,
+      "version": "1.34.9"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "libopus",
+        "libsodium",
+        "libvpx"
+      ],
+      "entrypoints": [],
+      "filename": "packages/c-toxcore_0.2.23_aarch64.spkg",
+      "license": "GPL-3.0",
+      "maintainer_scripts": [],
+      "name": "c-toxcore",
+      "sha256": "4ae6d44e85544254a6c021f6ccc2ba72ca3b48745b4174969716db5ddacb782d",
+      "size": 294665,
+      "version": "0.2.23"
+    },
+    {
+      "architecture": "all",
+      "dependencies": [],
+      "entrypoints": [],
+      "filename": "packages/ca-certificates_1:2026.12.03_all.spkg",
+      "license": "MPL-2.0",
+      "maintainer_scripts": [],
+      "name": "ca-certificates",
+      "sha256": "ac053898d830ab390cadea552cf96aa16a1f8b3a5c50dc91a51e8649a0741a6e",
+      "size": 104524,
+      "version": "1:2026.12.03"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "libarchive",
+        "libblkid",
+        "libuuid"
+      ],
+      "entrypoints": [
+        "payload/bin/badblocks",
+        "payload/bin/chattr",
+        "payload/bin/debugfs",
+        "payload/bin/dumpe2fs",
+        "payload/bin/e2freefrag",
+        "payload/bin/e2fsck",
+        "payload/bin/e2image",
+        "payload/bin/e2undo",
+        "payload/bin/e4crypt",
+        "payload/bin/filefrag",
+        "payload/bin/logsave",
+        "payload/bin/lsattr",
+        "payload/bin/mke2fs",
+        "payload/bin/mklost+found",
+        "payload/bin/resize2fs",
+        "payload/bin/tune2fs"
+      ],
+      "filename": "packages/e2fsprogs_1.47.4_aarch64.spkg",
+      "license": "GPL-2.0, LGPL-2.0",
+      "maintainer_scripts": [],
+      "name": "e2fsprogs",
+      "sha256": "130126cd4b0354aff535e9698153ed5e979e95e05b17e53e7caa71eded029fca",
+      "size": 882932,
+      "version": "1.47.4"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "e2fsprogs"
+      ],
+      "entrypoints": [
+        "payload/bin/e2tools"
+      ],
+      "filename": "packages/e2tools_0.1.2-1_aarch64.spkg",
+      "license": "GPL-2.0",
+      "maintainer_scripts": [],
+      "name": "e2tools",
+      "sha256": "879648cf53c01399932346f01f56273d4a299625a588c378581afd96509650ee",
+      "size": 146377,
+      "version": "0.1.2-1"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "convertlit",
+        "libxml2",
+        "libzip"
+      ],
+      "entrypoints": [
+        "payload/bin/einfo",
+        "payload/bin/lit2epub"
+      ],
+      "filename": "packages/ebook-tools_0.2.2-3_aarch64.spkg",
+      "license": "MIT",
+      "maintainer_scripts": [],
+      "name": "ebook-tools",
+      "sha256": "1df1692b434efcbf8e8f6b23b70e363b33bb88a133f6beb6ce51ef99c8414351",
+      "size": 24281,
+      "version": "0.2.2-3"
+    },
+    {
+      "architecture": "all",
+      "dependencies": [],
+      "entrypoints": [
+        "payload/bin/ecj",
+        "payload/bin/ecj-24"
+      ],
+      "filename": "packages/ecj_1:4.12-5_all.spkg",
+      "license": "EPL-2.0",
+      "maintainer_scripts": [
+        "postinst"
+      ],
+      "name": "ecj",
+      "sha256": "7990bb2911275622c19a296c7c097d746e9b3d4b5d66ddc639f0e75c994c1a42",
+      "size": 6759953,
+      "version": "1:4.12-5"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "libandroid-support",
+        "libffi",
+        "libgc",
+        "libgmp"
+      ],
+      "entrypoints": [
+        "payload/bin/ecl",
+        "payload/bin/ecl-config"
+      ],
+      "filename": "packages/ecl_26.5.5_aarch64.spkg",
+      "license": "LGPL-2.0",
+      "maintainer_scripts": [],
+      "name": "ecl",
+      "sha256": "de190f8e89ceb54142108fd4b01330b5fedfea8e46c9c11a913e27216bb64bfe",
+      "size": 2684846,
+      "version": "26.5.5"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [],
+      "entrypoints": [
+        "payload/bin/ed",
+        "payload/bin/red"
+      ],
+      "filename": "packages/ed_1.22.6_aarch64.spkg",
+      "license": "GPL-2.0",
+      "maintainer_scripts": [],
+      "name": "ed",
+      "sha256": "41e0a14cdb4f62d5a8e6d5a5690391485fa779b54df231d36e18a8955ca6a8f5",
+      "size": 46310,
+      "version": "1.22.6"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "libandroid-glob",
+        "libcurl",
+        "openssl",
+        "pcre2",
+        "quickjs-ng",
+        "readline",
+        "unixodbc"
+      ],
+      "entrypoints": [
+        "payload/bin/edbrowse",
+        "payload/bin/edbrowse-plugin-chrome",
+        "payload/bin/edbrowse-plugin-mpv",
+        "payload/bin/edbrowse-plugin-telnet",
+        "payload/bin/edbrowse-plugin-zip"
+      ],
+      "filename": "packages/edbrowse_3.8.19_aarch64.spkg",
+      "license": "GPL-2.0-or-later, MIT, CC0-1.0, curl",
+      "maintainer_scripts": [],
+      "name": "edbrowse",
+      "sha256": "942ae25d5f09a8e00108d57ade83d01135225626e7f4eac4baaed54025bc166d",
+      "size": 742629,
+      "version": "3.8.19"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "pcre2"
+      ],
+      "entrypoints": [
+        "payload/bin/editorconfig-0.12.11"
+      ],
+      "filename": "packages/editorconfig-core-c_0.12.11_aarch64.spkg",
+      "license": "BSD 2-Clause",
+      "maintainer_scripts": [],
+      "name": "editorconfig-core-c",
+      "sha256": "ea4e804a2e5bd4478edb640d04a651a42fc8d1e3164ae78e982b047dabff87a2",
+      "size": 19623,
+      "version": "0.12.11"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [],
+      "entrypoints": [],
+      "filename": "packages/eigen_5.0.1_aarch64.spkg",
+      "license": "MPL-2.0",
+      "maintainer_scripts": [],
+      "name": "eigen",
+      "sha256": "b6d8457be7ddd0081b525e66b7cd76aa3d89b1bb4f55ebea19b9848265c167c7",
+      "size": 1893499,
+      "version": "5.0.1"
+    },
+    {
+      "architecture": "all",
+      "dependencies": [],
+      "entrypoints": [],
+      "filename": "packages/eigen3_3.4.1-1_all.spkg",
+      "license": "MPL-2.0",
+      "maintainer_scripts": [],
+      "name": "eigen3",
+      "sha256": "e1ac9c0904b6804d1e865c8be03ac9d52165ecb70dc6e1ab03f400ef14b6d62f",
+      "size": 1067423,
+      "version": "3.4.1-1"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [],
+      "entrypoints": [
+        "payload/bin/eja"
+      ],
+      "filename": "packages/eja_18.4.19-1_aarch64.spkg",
+      "license": "GPL-3.0",
+      "maintainer_scripts": [],
+      "name": "eja",
+      "sha256": "d3385ce02e5ab2f4958d52706b35127386a9b3d8fa0d7502c601623c86ebf1aa",
+      "size": 128557,
+      "version": "18.4.19-1"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [],
+      "entrypoints": [
+        "payload/bin/ef"
+      ],
+      "filename": "packages/electric-fence_2.2.7-1_aarch64.spkg",
+      "license": "GPL-2.0",
+      "maintainer_scripts": [],
+      "name": "electric-fence",
+      "sha256": "11f56c8eab7100db1016406948bc2dae1ab58bf82dbda584b47a75c3cc98f82f",
+      "size": 12826,
+      "version": "2.2.7-1"
+    },
+    {
+      "architecture": "all",
+      "dependencies": [
+        "libsecp256k1",
+        "python",
+        "python-cryptography",
+        "python-pip"
+      ],
+      "entrypoints": [
+        "payload/bin/electrum"
+      ],
+      "filename": "packages/electrum_4.8.4_all.spkg",
+      "license": "MIT",
+      "maintainer_scripts": [
+        "postinst",
+        "prerm"
+      ],
+      "name": "electrum",
+      "sha256": "48eab9555631c39635a822906cfc2fdfcc8f7e99c05721ba4ce78c496b504120",
+      "size": 5513654,
+      "version": "4.8.4"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "libandroid-execinfo",
+        "libbz2",
+        "libexpat",
+        "libiconv",
+        "libidn",
+        "openssl",
+        "zlib"
+      ],
+      "entrypoints": [
+        "payload/bin/elinks"
+      ],
+      "filename": "packages/elinks_0.20.1_aarch64.spkg",
+      "license": "GPL-2.0",
+      "maintainer_scripts": [],
+      "name": "elinks",
+      "sha256": "9d9decb0be78c6bbaf31d6860c61d115a427f4cb3e34677fd27d109815ae73ae",
+      "size": 476655,
+      "version": "0.20.1"
+    },
+    {
+      "architecture": "all",
+      "dependencies": [
+        "dash",
+        "erlang"
+      ],
+      "entrypoints": [],
+      "filename": "packages/elixir_1.20.5_all.spkg",
+      "license": "Apache-2.0",
+      "maintainer_scripts": [],
+      "name": "elixir",
+      "sha256": "c9539b1348c3001f8c0c3934af7bc2c757cda7006b9f946cafc2e9fb84a40edb",
+      "size": 7093086,
+      "version": "1.20.5"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "libandroid-support",
+        "libedit",
+        "tcl"
+      ],
+      "entrypoints": [
+        "payload/bin/eltclsh",
+        "payload/bin/elwish"
+      ],
+      "filename": "packages/eltclsh_1.20-2_aarch64.spkg",
+      "license": "BSD 2-Clause",
+      "maintainer_scripts": [],
+      "name": "eltclsh",
+      "sha256": "e722b549c2c3e2cc5946994cc389db8a8770fc3bd00411dcc590874479b40694",
+      "size": 35159,
+      "version": "1.20-2"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [],
+      "entrypoints": [
+        "payload/bin/elvish"
+      ],
+      "filename": "packages/elvish_0.21.0-2_aarch64.spkg",
+      "license": "BSD 2-Clause",
+      "maintainer_scripts": [],
+      "name": "elvish",
+      "sha256": "afe501acecf4ff1ac84ee2f76491b4441bd35a9617400a2032c329446176389b",
+      "size": 2505716,
+      "version": "0.21.0-2"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "libacl",
+        "libgmp",
+        "libgnutls",
+        "libsqlite",
+        "libxml2",
+        "ncurses",
+        "tree-sitter",
+        "zlib"
+      ],
+      "entrypoints": [
+        "payload/bin/ebrowse",
+        "payload/bin/emacs-31.1",
+        "payload/bin/emacsclient",
+        "payload/bin/etags"
+      ],
+      "filename": "packages/emacs_31.1-3_aarch64.spkg",
+      "license": "GPL-3.0",
+      "maintainer_scripts": [
+        "postinst",
+        "prerm"
+      ],
+      "name": "emacs",
+      "sha256": "ec51184e137d06b22ead112de3d80a343104e4e602a19144af5cf8891bcebb0c",
+      "size": 46991694,
+      "version": "31.1-3"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [],
+      "entrypoints": [
+        "payload/bin/emmylua_check",
+        "payload/bin/emmylua_doc_cli",
+        "payload/bin/emmylua_ls"
+      ],
+      "filename": "packages/emmylua-ls_0.25.1_aarch64.spkg",
+      "license": "MIT",
+      "maintainer_scripts": [],
+      "name": "emmylua-ls",
+      "sha256": "898ab6b8aaee00884c36288f5848077b5778ddc11295c9ebffd64fe64f548cb2",
+      "size": 11824824,
+      "version": "0.25.1"
+    },
+    {
+      "architecture": "all",
+      "dependencies": [
+        "emscripten-binaryen",
+        "emscripten-llvm",
+        "nodejs-lts",
+        "python"
+      ],
+      "entrypoints": [],
+      "filename": "packages/emscripten_7.0.4_all.spkg",
+      "license": "MIT",
+      "maintainer_scripts": [
+        "postinst",
+        "postrm"
+      ],
+      "name": "emscripten",
+      "sha256": "0d85c2ed21f399fb2bb65e233bda835f4932dc2f211c82986eefa789b00e9ded",
+      "size": 16245455,
+      "version": "7.0.4"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "libc++"
+      ],
+      "entrypoints": [],
+      "filename": "packages/emscripten-binaryen_7.0.4_aarch64.spkg",
+      "license": "MIT",
+      "maintainer_scripts": [],
+      "name": "emscripten-binaryen",
+      "sha256": "4baef787d09dd839f80e510767add460c7f5f776cbcdf171172566f9839ce1ef",
+      "size": 4420416,
+      "version": "7.0.4"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "libc++"
+      ],
+      "entrypoints": [],
+      "filename": "packages/emscripten-llvm_7.0.4_aarch64.spkg",
+      "license": "MIT",
+      "maintainer_scripts": [],
+      "name": "emscripten-llvm",
+      "sha256": "77cc2cadcc41dc62e65fffbb9617e247302a204ff2b0f6cfdd8b7300e389c501",
+      "size": 43264674,
+      "version": "7.0.4"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "boost",
+        "libc++",
+        "miniupnpc",
+        "openssl",
+        "zlib"
+      ],
+      "entrypoints": [
+        "payload/bin/i2pd"
+      ],
+      "filename": "packages/i2pd_3.0.0-1_aarch64.spkg",
+      "license": "BSD 3-Clause",
+      "maintainer_scripts": [],
+      "name": "i2pd",
+      "sha256": "4e35dda70f3e63897a9b66847e367e76e6480e1e240035dcf8137fb456c97f94",
+      "size": 1838597,
+      "version": "3.0.0-1"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [],
+      "entrypoints": [
+        "payload/bin/iat"
+      ],
+      "filename": "packages/iat_0.1.7_aarch64.spkg",
+      "license": "GPL-3.0",
+      "maintainer_scripts": [],
+      "name": "iat",
+      "sha256": "6673161447b696c52bbdb73b6cf4039adda7c2825aa2b39dbe3cf00e21fa031e",
+      "size": 26714,
+      "version": "0.1.7"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "libcurl",
+        "libgnutls",
+        "libigloo",
+        "libogg",
+        "libvorbis",
+        "libxml2",
+        "libxslt",
+        "media-types",
+        "openssl"
+      ],
+      "entrypoints": [
+        "payload/bin/icecast"
+      ],
+      "filename": "packages/icecast_2.5.0_aarch64.spkg",
+      "license": "GPL-2.0",
+      "maintainer_scripts": [],
+      "name": "icecast",
+      "sha256": "5abd15baf6b22a68c3974650626f88514a5de31a7d50c6eda2ca1e3a0934170b",
+      "size": 634370,
+      "version": "2.5.0"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "libshout"
+      ],
+      "entrypoints": [
+        "payload/bin/ices"
+      ],
+      "filename": "packages/ices_2.0.3-1_aarch64.spkg",
+      "license": "GPL-2.0",
+      "maintainer_scripts": [],
+      "name": "ices",
+      "sha256": "a830825727beb501e638035d8410975e5f1bdf6e29e32d0b40ae4c656c760d26",
+      "size": 46866,
+      "version": "2.0.3-1"
+    },
+    {
+      "architecture": "all",
+      "dependencies": [
+        "perl"
+      ],
+      "entrypoints": [],
+      "filename": "packages/icon-naming-utils_0.8.90_all.spkg",
+      "license": "GPL-2.0-only",
+      "maintainer_scripts": [
+        "postinst"
+      ],
+      "name": "icon-naming-utils",
+      "sha256": "78c3829cf362608230f63a9f0ada4927c515de4afdf860caad3aa1374d80f009",
+      "size": 7352,
+      "version": "0.8.90"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "libffi",
+        "libtasn1"
+      ],
+      "entrypoints": [
+        "payload/bin/p11-kit",
+        "payload/bin/trust"
+      ],
+      "filename": "packages/p11-kit_0.26.6_aarch64.spkg",
+      "license": "BSD 3-Clause",
+      "maintainer_scripts": [],
+      "name": "p11-kit",
+      "sha256": "64a6057e904d60283d9c02e1a18d0a26e118bd4d8b5367494a9d4cfea9226f4b",
+      "size": 585440,
+      "version": "0.26.6"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "bash",
+        "curl",
+        "gpgme",
+        "libandroid-glob",
+        "libarchive",
+        "libcurl",
+        "openssl",
+        "termux-keyring",
+        "termux-licenses"
+      ],
+      "entrypoints": [
+        "payload/bin/makepkg",
+        "payload/bin/makepkg-template",
+        "payload/bin/pacman",
+        "payload/bin/pacman-alternatives",
+        "payload/bin/pacman-conf",
+        "payload/bin/pacman-db-upgrade",
+        "payload/bin/pacman-key",
+        "payload/bin/repo-add",
+        "payload/bin/testpkg",
+        "payload/bin/vercmp"
+      ],
+      "filename": "packages/pacman_7.1.0-9_aarch64.spkg",
+      "license": "GPL-2.0",
+      "maintainer_scripts": [
+        "postinst"
+      ],
+      "name": "pacman",
+      "sha256": "8aea59bc722b7b768774aa4ba947f4b8931eb7e534e0cdc7976b00f740bffc16",
+      "size": 305212,
+      "version": "7.1.0-9"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "ncurses"
+      ],
+      "entrypoints": [
+        "payload/bin/pacmanedit",
+        "payload/bin/pacmanplay"
+      ],
+      "filename": "packages/pacman4console_1.3-6_aarch64.spkg",
+      "license": "GPL-2.0",
+      "maintainer_scripts": [],
+      "name": "pacman4console",
+      "sha256": "08c0299944331dfa9e6fd7219bd4c6de483fc0d9c125de6ecb1c6fc0cea04696",
+      "size": 14344,
+      "version": "1.3-6"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "libc++",
+        "python"
+      ],
+      "entrypoints": [
+        "payload/bin/interrogate",
+        "payload/bin/interrogate_module",
+        "payload/bin/parse_file",
+        "payload/bin/test_interrogate"
+      ],
+      "filename": "packages/panda3d_1.10.16-1_aarch64.spkg",
+      "license": "BSD 3-Clause",
+      "maintainer_scripts": [],
+      "name": "panda3d",
+      "sha256": "05e0f7592a626a669500f69430d7606ffd1f3c4579a8de33e1ad446377efdade",
+      "size": 4043362,
+      "version": "1.10.16-1"
+    },
+    {
+      "architecture": "all",
+      "dependencies": [
+        "7zip",
+        "par2",
+        "python",
+        "python-cryptography",
+        "python-sabyenc3",
+        "termux-tools",
+        "unrar",
+        "unzip"
+      ],
+      "entrypoints": [
+        "payload/bin/sabnzbd"
+      ],
+      "filename": "packages/sabnzbd_5.1.3_all.spkg",
+      "license": "GPL-2.0, GPL-3.0",
+      "maintainer_scripts": [],
+      "name": "sabnzbd",
+      "sha256": "84eda392ba9f0574eeb0131305606a5083f19cf6a9d6df70947403c8c8c2c8fe",
+      "size": 1205870,
+      "version": "5.1.3"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [],
+      "entrypoints": [],
+      "filename": "packages/ta-lib_0.8.4_aarch64.spkg",
+      "license": "BSD",
+      "maintainer_scripts": [],
+      "name": "ta-lib",
+      "sha256": "91dfe9cd99b1a5edcf1a2e3b4dc75f4eabb8c52e355aed6701bafe484149fe89",
+      "size": 809043,
+      "version": "0.8.4"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "libc++",
+        "utf8cpp",
+        "zlib"
+      ],
+      "entrypoints": [
+        "payload/bin/taglib-config"
+      ],
+      "filename": "packages/taglib_2.3.2_aarch64.spkg",
+      "license": "custom",
+      "maintainer_scripts": [],
+      "name": "taglib",
+      "sha256": "9951e736dddfa99ae78d4ed49714e065eb9a42171a04de09fe04a24cde35e218",
+      "size": 534879,
+      "version": "2.3.2"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "libc++",
+        "libc++utilities",
+        "zlib"
+      ],
+      "entrypoints": [],
+      "filename": "packages/tagparser_12.5.4-1_aarch64.spkg",
+      "license": "GPL-2.0",
+      "maintainer_scripts": [],
+      "name": "tagparser",
+      "sha256": "4dc2ca78ec5143bb674619cf71cb34021d46d5f357404bf99eab9896fbc6b6cc",
+      "size": 480343,
+      "version": "12.5.4-1"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "openssl"
+      ],
+      "entrypoints": [
+        "payload/bin/taplo"
+      ],
+      "filename": "packages/taplo_0.10.0-2_aarch64.spkg",
+      "license": "MIT",
+      "maintainer_scripts": [],
+      "name": "taplo",
+      "sha256": "b9afbac21ad3106d30e308d94ed1fc2f48442bea7663c6c90e258cb2d12f7794",
+      "size": 3488880,
+      "version": "0.10.0-2"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "libacl",
+        "libandroid-glob",
+        "libandroid-selinux",
+        "libiconv"
+      ],
+      "entrypoints": [
+        "payload/bin/tar"
+      ],
+      "filename": "packages/tar_1.35-3_aarch64.spkg",
+      "license": "GPL-3.0",
+      "maintainer_scripts": [],
+      "name": "tar",
+      "sha256": "df40e3ee9a03fa1951f33e17c9107da7311b69c057b62cda5b7bc87c424c1d5a",
+      "size": 375085,
+      "version": "1.35-3"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [],
+      "entrypoints": [
+        "payload/bin/tsp"
+      ],
+      "filename": "packages/task-spooler_1:1.0.4_aarch64.spkg",
+      "license": "GPL-2.0",
+      "maintainer_scripts": [],
+      "name": "task-spooler",
+      "sha256": "7df576cf049ece0240f4441254ed7fd1d8ad3bc997fce687f14cefdce4b51074",
+      "size": 27986,
+      "version": "1:1.0.4"
+    },
+    {
+      "architecture": "arm64",
+      "dependencies": [
+        "libandroid-glob",
+        "libc++",
+        "readline",
+        "taskwarrior"
+      ],
+      "entrypoints": [
+        "payload/bin/tasksh"
+      ],
+      "filename": "packages/tasksh_1.2.0-11_aarch64.spkg",
+      "license": "MIT",
+      "maintainer_scripts": [],
+      "name": "tasksh",
+      "sha256": "1dd05de46b4035ac88160ae46c2029bd3625fd99e32f471d7d857ec5d3bfb343",
+      "size": 106551,
+      "version": "1.2.0-11"
+    }
+  ]
+}
