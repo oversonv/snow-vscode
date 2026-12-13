@@ -1,0 +1,15 @@
+bash
+ca-certificates
+git
+gpgv
+libzmq
+make
+nodejs-lts
+openssh
+openssl
+python
+ripgrep
+termux-exec
+termux-keyring
+tmux
+xz-utils

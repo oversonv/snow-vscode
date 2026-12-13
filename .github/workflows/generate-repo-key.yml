@@ -1,0 +1,28 @@
+name: Generate repo signing key
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  key:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate passphrase-less signing key
+        run: |
+          export GNUPGHOME="$RUNNER_TEMP/gnupg"
+          mkdir -p "$GNUPGHOME" && chmod 700 "$GNUPGHOME"
+          gpg --batch --pinentry-mode loopback --passphrase '' --quick-gen-key 'VSCodroid Bionic Repo <repo@vscodroid.invalid>' ed25519 sign never || { echo "ERROR: key generation failed" >&2; exit 1; }
+          gpg --batch --pinentry-mode loopback --passphrase '' --export-secret-keys > repo-signing.key || { echo "ERROR: secret export failed" >&2; exit 1; }
+          gpg --batch --export > repo-public.gpg || { echo "ERROR: public export failed" >&2; exit 1; }
+          ls -la repo-signing.key repo-public.gpg
+      - name: Upload keys
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: repo-signing-key
+          path: |
+            repo-signing.key
+            repo-public.gpg
+          retention-days: 7
