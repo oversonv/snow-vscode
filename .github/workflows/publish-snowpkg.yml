@@ -1,0 +1,97 @@
+name: Publish snowpkg channel
+
+on:
+  workflow_dispatch:
+    inputs:
+      debs_run_id:
+        description: "Run ID of build-all-repo to take debs-* artifacts from"
+        required: true
+        default: "48868092034"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download debs artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: debs-*
+          path: debs
+          merge-multiple: true
+          run-id: ${{ inputs.debs_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Clone pinned termux-packages for licenses
+        run: |
+          git clone -q https://github.com/termux/termux-packages.git .build/termux-packages
+          git -C .build/termux-packages checkout e85c143e1d1ab8cb34012f9d3ef717461af00fee
+
+      - name: Convert debs to spkg
+        run: |
+          mkdir -p channel/packages
+          ok=0; failed=0
+          for deb in debs/*.deb; do
+            [ -e "$deb" ] || continue
+            name="$(basename "$deb" | cut -d_ -f1)"
+            lic="$(grep -h '^TERMUX_PKG_LICENSE=' ".build/termux-packages/packages/$name/build.sh" 2>/dev/null | head -1 | cut -d= -f2- | tr -d '"')"
+            if [ -z "$lic" ]; then
+              lic="$(grep -rl "TERMUX_SUBPKG_INCLUDE=.*$(basename "$deb" .deb | cut -d_ -f1)" .build/termux-packages/packages/*/*.subpackage.sh 2>/dev/null | head -1 | xargs -r dirname | xargs -r -I{} grep -h '^TERMUX_PKG_LICENSE=' {}/build.sh | head -1 | cut -d= -f2- | tr -d '"')"
+            fi
+            [ -n "$lic" ] || lic="unknown"
+            if python3 termux-build/deb-to-snowpkg.py "$deb" channel/packages --license "$lic" > "$RUNNER_TEMP/conv.log" 2>&1; then
+              ok=$((ok+1))
+            else
+              failed=$((failed+1))
+              echo "WARN: conversion failed for $deb (license=$lic): $(tail -1 "$RUNNER_TEMP/conv.log")" >&2
+            fi
+          done
+          echo "converted=$ok failed=$failed"
+          ls channel/packages | head -5
+          [ "$ok" -gt 0 ] || { echo "ERROR: no packages converted" >&2; exit 1; }
+
+      - name: Import repo signing key
+        env:
+          REPO_GPG_SECRET_KEY_B64: ${{ secrets.REPO_GPG_SECRET_KEY_B64 }}
+        run: |
+          if [ -z "$REPO_GPG_SECRET_KEY_B64" ]; then echo "ERROR: secret REPO_GPG_SECRET_KEY_B64 is not set" >&2; exit 1; fi
+          mkdir -p "$RUNNER_TEMP/gnupg" && chmod 700 "$RUNNER_TEMP/gnupg"
+          printf '%s' "$REPO_GPG_SECRET_KEY_B64" | base64 -d > "$RUNNER_TEMP/repo-signing.key"
+          GNUPGHOME="$RUNNER_TEMP/gnupg" gpg --batch --pinentry-mode loopback --passphrase '' --import "$RUNNER_TEMP/repo-signing.key" || { echo "ERROR: signing key import failed" >&2; exit 1; }
+          echo "GNUPGHOME=$RUNNER_TEMP/gnupg" >> "$GITHUB_ENV"
+
+      - name: Build signed snowpkg index
+        run: |
+          KEYID=$(GNUPGHOME="$RUNNER_TEMP/gnupg" gpg --list-keys --with-colons | awk -F: '/^pub/{print $5; exit}')
+          python3 termux-build/build-index.py channel/packages --sign-key "$KEYID" || { echo "ERROR: index build/sign failed" >&2; exit 1; }
+          ls -la channel/
+
+      - name: Publish to gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -rf publish && mkdir publish && cd publish
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages > /dev/null 2>&1; then
+            git fetch -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+            git checkout -q gh-pages
+          else
+            git checkout -q --orphan gh-pages
+          fi
+          mkdir -p packages
+          cp ../channel/index.json ../channel/index.json.sig .
+          cp ../channel/packages/*.spkg packages/
+          git add -A
+          git commit -q -m "snowpkg channel $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages || { echo "ERROR: gh-pages push failed" >&2; exit 1; }
+          echo "Snowpkg channel published: https://oversonv.github.io/snow-vscode/index.json"
