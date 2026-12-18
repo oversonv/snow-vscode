@@ -28,7 +28,7 @@ class BionicDocumentsProvider : DocumentsProvider() {
      * Resolves a docId lexically: docId segments are normalized ('.' dropped,
      * '..' popping one segment) without resolving symlinks, and the result
      * must stay under home lexically. Symlinks below home (~/projects,
-     * ~/storage/*) are then followed naturally by ordinary File operations,
+     * ~/storage/<...>) are then followed naturally by ordinary File operations,
      * in Termux parity, instead of being rejected for pointing outside home.
      */
     private fun rootDir(docId: String): File {
