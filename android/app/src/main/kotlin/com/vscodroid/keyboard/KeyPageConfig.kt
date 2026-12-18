@@ -111,6 +111,39 @@ internal val ARROW_GLYPHS: Map<String, String> = mapOf(
     "ArrowDown" to "\u2193",
 )
 
+/** One arrow in the pad: what it sends, what is drawn on it, and what is said. */
+internal data class ArrowPadCell(
+    @StringRes val labelRes: Int,
+    val direction: String,
+    val glyph: String,
+)
+
+/**
+ * The pad's geometry, Termux-style: two rows inside the one atomic pad.
+ *
+ * Row 1 is `null`, `ArrowUp`, `null` and row 2 is
+ * `ArrowLeft`, `ArrowDown`, `ArrowRight`, so Up sits top-centre and Down
+ * bottom-centre with Left and Right on its sides. A null cell is invisible
+ * spacer that holds the centre cell's place; it is no key.
+ *
+ * Derived from [ARROW_ACTIONS] and [ARROW_GLYPHS], the single source for
+ * each direction's spoken name and drawn glyph, so a row can neither rename
+ * an arrow nor draw a different one. [ARROW_ACTIONS]' own order is
+ * untouched: it is the set the accessibility actions publish, not a layout.
+ */
+internal val ARROW_PAD_ROWS: List<List<ArrowPadCell?>> = run {
+    val labelByDirection = ARROW_ACTIONS.associateBy({ it.second }, { it.first })
+    fun arrow(direction: String): ArrowPadCell = ArrowPadCell(
+        labelRes = labelByDirection.getValue(direction),
+        direction = direction,
+        glyph = ARROW_GLYPHS.getValue(direction),
+    )
+    listOf(
+        listOf(null, arrow("ArrowUp"), null),
+        listOf(arrow("ArrowLeft"), arrow("ArrowDown"), arrow("ArrowRight")),
+    )
+}
+
 /** The share of the row one item claims, in tenths, per `KeyPageAdapter`. */
 private fun KeyItem.weightTenths(): Int = when (this) {
     is KeyItem.Button -> KEY_WEIGHT_TENTHS

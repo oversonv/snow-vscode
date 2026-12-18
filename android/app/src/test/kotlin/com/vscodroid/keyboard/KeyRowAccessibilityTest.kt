@@ -147,14 +147,54 @@ class KeyRowAccessibilityTest {
         fun `every action is an arrow button on page 1`() {
             val arrows = KeyPages.defaults[0].items.filterIsInstance<KeyItem.ArrowPad>()
             assertEquals(1, arrows.size, "page 1 should have the arrow pad")
+
+            // The pad's geometry, and the set it holds. The rows are derived
+            // from ARROW_ACTIONS and ARROW_GLYPHS, so the buttons a reader
+            // reaches and the actions above are the same four arrows, each
+            // named by its own string, drawn with its own glyph -- and in the
+            // Termux cluster's places: Up alone top-centre, the other three
+            // along the bottom, the top corners held by spacer.
+            assertEquals(2, ARROW_PAD_ROWS.size, "the pad is two rows")
+            assertEquals(
+                listOf("ArrowUp"),
+                ARROW_PAD_ROWS[0].filterNotNull().map { it.direction },
+                "the top row holds Up alone, centred between its spacers: " +
+                    "${ARROW_PAD_ROWS[0].map { it?.direction }}",
+            )
+            assertEquals(
+                listOf(null, "ArrowUp", null),
+                ARROW_PAD_ROWS[0].map { it?.direction },
+                "the top row is spacer, Up, spacer, so Up sits top-centre",
+            )
+            assertEquals(
+                listOf("ArrowLeft", "ArrowDown", "ArrowRight"),
+                ARROW_PAD_ROWS[1].map { it?.direction },
+                "the bottom row is Left, Down, Right, so Down sits bottom-centre",
+            )
+            val cells = ARROW_PAD_ROWS.flatten().filterNotNull()
+            assertEquals(
+                ARROW_ACTIONS.toSet(),
+                cells.map { it.labelRes to it.direction }.toSet(),
+                "the pad no longer holds exactly the four actions, each named by " +
+                    "its own trackpad_action_* string, so a reader reaches an arrow " +
+                    "the actions do not publish or misses one they do",
+            )
+            for (cell in cells) {
+                assertEquals(
+                    ARROW_GLYPHS[cell.direction],
+                    cell.glyph,
+                    "the ${cell.direction} cell draws the wrong glyph",
+                )
+            }
+
             val adapterBody = code("KeyPageAdapter.kt").joinToString("\n")
             assertTrue(
-                adapterBody.contains("for ((labelRes, direction) in ARROW_ACTIONS)"),
-                "the adapter no longer builds arrow buttons from ARROW_ACTIONS, so " +
-                    "the list and the buttons can disagree while assertions stay green",
+                adapterBody.contains("for (row in ARROW_PAD_ROWS)"),
+                "the adapter no longer builds the pad from ARROW_PAD_ROWS, so " +
+                    "the rows and the buttons can disagree while assertions stay green",
             )
             assertTrue(
-                adapterBody.contains("keyValue = direction"),
+                adapterBody.contains("keyValue = cell.direction"),
                 "an arrow button no longer sends its direction, so tapping it does nothing",
             )
         }

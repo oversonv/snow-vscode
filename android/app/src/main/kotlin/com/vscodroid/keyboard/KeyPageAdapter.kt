@@ -1,6 +1,7 @@
 package com.vscodroid.keyboard
 
 import android.view.Gravity
+import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import androidx.recyclerview.widget.RecyclerView
@@ -98,15 +99,14 @@ class KeyPageAdapter(
                 }
 
                 is KeyItem.ArrowPad -> {
-                    val pad = LinearLayout(holder.container.context).apply {
-                        orientation = LinearLayout.HORIZONTAL
-                        gravity = Gravity.CENTER_VERTICAL
-                    }
-                    for ((labelRes, direction) in ARROW_ACTIONS) {
-                        val arrowButton = ExtraKeyButton(holder.container.context).apply {
-                            text = ARROW_GLYPHS[direction] ?: direction
-                            keyValue = direction
-                            contentDescription = context.getString(labelRes)
+                    // Two rows inside the pad (ARROW_PAD_ROWS): Up top-centre,
+                    // Left/Down/Right along the bottom. The pad stays one item
+                    // at padLayoutParams' weight; only its insides changed.
+                    fun arrowButton(cell: ArrowPadCell): ExtraKeyButton =
+                        ExtraKeyButton(holder.container.context).apply {
+                            text = cell.glyph
+                            keyValue = cell.direction
+                            contentDescription = context.getString(cell.labelRes)
                             applyRoundedBackground(context.getColor(R.color.colorExtraKeyBg))
                             setTextColor(context.getColor(R.color.colorExtraKeyText))
                             onKeyAction = { key, isActive ->
@@ -114,7 +114,53 @@ class KeyPageAdapter(
                             }
                             anotherFingerOnRow = this@KeyPageAdapter.anotherFingerOnRow
                         }
-                        pad.addView(arrowButton, keyLayoutParams())
+
+                    val pad = LinearLayout(holder.container.context).apply {
+                        orientation = LinearLayout.VERTICAL
+                    }
+                    for (row in ARROW_PAD_ROWS) {
+                        val subRow = LinearLayout(holder.container.context).apply {
+                            orientation = LinearLayout.HORIZONTAL
+                        }
+                        for (cell in row) {
+                            if (cell == null) {
+                                // Holds the centre cell's place in the top row.
+                                // Invisible, silent and untouchable: it is the
+                                // gap the triangle is drawn around, not a key.
+                                val spacer = View(holder.container.context).apply {
+                                    visibility = View.INVISIBLE
+                                    importantForAccessibility =
+                                        View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                                    isClickable = false
+                                    isFocusable = false
+                                }
+                                subRow.addView(
+                                    spacer,
+                                    LinearLayout.LayoutParams(
+                                        0, ViewGroup.LayoutParams.MATCH_PARENT, 1f,
+                                    ),
+                                )
+                            } else {
+                                // Weight across the sub-row and MATCH_PARENT
+                                // down it: the sub-rows split the pad's height
+                                // by weight in the vertical pad above, so each
+                                // cell fills its half of the pad's height. A
+                                // zero height here would measure the button
+                                // against a cross-axis size of nothing.
+                                subRow.addView(
+                                    arrowButton(cell),
+                                    LinearLayout.LayoutParams(
+                                        0, ViewGroup.LayoutParams.MATCH_PARENT, 1f,
+                                    ),
+                                )
+                            }
+                        }
+                        pad.addView(
+                            subRow,
+                            LinearLayout.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f,
+                            ),
+                        )
                     }
                     holder.container.addView(pad, padLayoutParams())
                 }

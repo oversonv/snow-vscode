@@ -59,7 +59,8 @@ class KeyRowDensityInstrumentedTest {
             capture("density-after.png", row)
             scenario.onActivity {
                 val pager = row.getChildAt(0) as ViewPager2
-                assertEquals(168, pager.layoutParams.height)
+                // 96dp at density 3.0 (480dpi above): the two-row pager height.
+                assertEquals(288, pager.layoutParams.height)
                 assertTrue("the inset calculation still uses the old row height", row.rowHeightPx > previousHeight)
                 assertEquals(2, pager.currentItem)
                 assertTrue((pager.adapter as KeyPageAdapter).isToggleActive("Ctrl"))

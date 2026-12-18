@@ -292,19 +292,54 @@ class KeyRowAccessibilityInstrumentedTest {
             }
             repeat(keys) { row.addView(ExtraKeyButton(context), keyLayoutParams()) }
             if (withPad) {
+                // The pad as the adapter builds it (ARROW_PAD_ROWS): a vertical
+                // pad of two horizontal sub-rows, spacer where the top row has
+                // no key. Only the pad's own weight is under test here -- the
+                // widths read below are its direct children's -- but the
+                // fixture follows the real geometry so the two cannot drift
+                // into different pads.
                 val pad = android.widget.LinearLayout(context).apply {
-                    orientation = android.widget.LinearLayout.HORIZONTAL
+                    orientation = android.widget.LinearLayout.VERTICAL
                 }
-                repeat(4) { pad.addView(ExtraKeyButton(context), keyLayoutParams()) }
+                for (cells in ARROW_PAD_ROWS) {
+                    val subRow = android.widget.LinearLayout(context).apply {
+                        orientation = android.widget.LinearLayout.HORIZONTAL
+                    }
+                    for (cell in cells) {
+                        val cellView: android.view.View = if (cell == null) {
+                            android.view.View(context).apply {
+                                visibility = android.view.View.INVISIBLE
+                                importantForAccessibility =
+                                    android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                            }
+                        } else {
+                            ExtraKeyButton(context)
+                        }
+                        subRow.addView(
+                            cellView,
+                            android.widget.LinearLayout.LayoutParams(
+                                0, android.view.ViewGroup.LayoutParams.MATCH_PARENT, 1f,
+                            ),
+                        )
+                    }
+                    pad.addView(
+                        subRow,
+                        android.widget.LinearLayout.LayoutParams(
+                            android.view.ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f,
+                        ),
+                    )
+                }
                 row.addView(pad, padLayoutParams())
             }
 
             val widthPx = (rowWidthDp * density).toInt()
+            // The pager's height: two 48dp rows, as ExtraKeyRow builds it.
+            val heightPx = (96 * density).toInt()
             row.measure(
                 android.view.View.MeasureSpec.makeMeasureSpec(widthPx, android.view.View.MeasureSpec.EXACTLY),
-                android.view.View.MeasureSpec.makeMeasureSpec((56 * density).toInt(), android.view.View.MeasureSpec.EXACTLY),
+                android.view.View.MeasureSpec.makeMeasureSpec(heightPx, android.view.View.MeasureSpec.EXACTLY),
             )
-            row.layout(0, 0, widthPx, (56 * density).toInt())
+            row.layout(0, 0, widthPx, heightPx)
             for (i in 0 until row.childCount) {
                 if (row.getChildAt(i) is ExtraKeyButton) widths.add(row.getChildAt(i).width / density)
             }

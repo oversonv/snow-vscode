@@ -32,8 +32,12 @@ private const val DOT_SIZE_DP = 8
  * Height of the swipeable key pages, which is the larger half of what this row
  * costs the page below it. Named because [ExtraKeyRow.rowHeightPx] has to agree
  * with the layout parameter it is derived from.
+ *
+ * Two rows of [MIN_TOUCH_TARGET_DP] because the arrow pad is a two-row
+ * cluster (see `ARROW_PAD_ROWS`): one row apiece leaves each arrow under the
+ * touch target. Every other page's keys fill the same height.
  */
-private const val PAGER_HEIGHT_DP = 56
+private const val PAGER_HEIGHT_DP = 96
 
 /**
  * How much page has to survive this row before it is allowed to take any.
