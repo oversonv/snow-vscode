@@ -442,15 +442,11 @@ fun claimWorkspacePaths(authToken: String, pathsJson: String): Boolean
 
 @JavascriptInterface
 fun workspaceFoldersTrusted(authToken: String, pathsJson: String): Boolean
-// Whether every absolute path in the list opens without a question: a folder the person
-// has trusted, with nothing that opens with it left untrusted (the projects directory's
-// folders and configuration files, a link that leads out of it, a part of it that could
-// not be checked). Asked by patch 0056 before folders join an open workspace in place.
-// False reloads the page, and the load asks; in a page entering another workspace, whose
-// load follows and asks, false keeps the folders out instead. Malformed input, a relative
-// path and a stale session all answer false. It reads the disk while the page waits, at
-// most 10,000 entries of a folder (30,000 where it brings the projects directory's
-// folders with it).
+// Whether every folder in the list may join the open workspace in place. Folders open
+// without asking (product decision: the app's former folder-trust question was removed), so
+// an authenticated session always answers true, whatever the payload — patch 0056 no longer
+// filters folders out of a workspace. A stale session still answers false: the token check
+// is kept.
 
 @JavascriptInterface
 fun publishWorkspaceRoots(authToken: String, pageGeneration: Long, pathsJson: String): Boolean
@@ -945,8 +941,10 @@ Added by `server.js` itself, not passed from Kotlin:
   set they stop at a script that cannot run; unset, they reach the `xdg-open` row the
   exec table provides.
 - `--disable-workspace-trust`: without it every folder opens in Restricted Mode and
-  most extensions never activate. The `security.workspace.trust.enabled` setting
-  cannot substitute: it is APPLICATION-scoped, and the WEB CLIENT takes only the
+  most extensions never activate. Folders open without asking: the app's former
+  Android-side folder-trust question was removed by product decision. The
+  `security.workspace.trust.enabled` setting cannot substitute: it is
+  APPLICATION-scoped, and the WEB CLIENT takes only the
   remote-machine scopes from the machine settings file, so the flag is the only route
   that works. The qualification matters, because the same file is read twice. The server
   builds its own configuration service over it with no scope filter, which is why an

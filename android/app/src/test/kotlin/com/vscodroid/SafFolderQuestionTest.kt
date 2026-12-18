@@ -71,18 +71,11 @@ class SafFolderQuestionTest {
     fun tearDown() = unmockkAll()
 
     @Test
-    fun `a device folder that is not trusted is asked about before anything of it is opened`() {
+    fun `a device folder opens at once, with no question asked`() {
         runBlocking { activity.chooseSafFolder(uri) }
 
-        assertEquals(emptyList<Boolean>(), opened, "the copy was claimed, granted and synced before the question")
-        assertEquals(1, asked.size)
-        val strings = asked.single().filterIsInstance<String>()
-        assertEquals(listOf(copy.path, "Work"), strings, "the question names the copy it is about, and the folder as the picker shows it")
-        val open = asked.single().filterIsInstance<Function0<*>>().single()
-
-        // The yes of the dialog runs this, after it has recorded the trust.
-        open.invoke()
-        assertEquals(listOf(true), opened, "a yes opens the folder and navigates to it")
+        assertEquals(listOf(true), opened, "the folder was not opened at once")
+        assertEquals(0, asked.size, "a device folder was asked about")
     }
 
     @Test
@@ -108,11 +101,11 @@ class SafFolderQuestionTest {
     }
 
     @Test
-    fun `a device folder that is picked again after a no is asked about again`() {
+    fun `a device folder that is picked again opens again, still with no question`() {
         runBlocking { activity.chooseSafFolder(uri) }
         runBlocking { activity.chooseSafFolder(uri) }
 
-        assertEquals(2, asked.size, "a no is not remembered")
-        assertEquals(emptyList<Boolean>(), opened)
+        assertEquals(listOf(true, true), opened)
+        assertEquals(0, asked.size, "a device folder was asked about")
     }
 }

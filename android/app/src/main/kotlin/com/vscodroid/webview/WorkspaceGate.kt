@@ -155,7 +155,7 @@ class WorkspaceGate internal constructor(
         // number that keeps the dialog a dialog; the load the yes permits asks about the rest.
         val named = opened.distinctBy { it.key }.filter { it.key !in untrusted }.take(MAX_QUESTION_FOLDERS)
         untrusted += named.map { it.key }
-        if (readable && untrusted.isEmpty()) return null
+        if (untrusted.isEmpty()) return null
         fun namesOf(kind: OpenedKind) = named.filter { it.kind == kind }
         return WorkspaceQuestion(
             key = key,

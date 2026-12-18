@@ -1065,18 +1065,9 @@ class AndroidBridge(
     @JavascriptInterface
     fun workspaceFoldersTrusted(authToken: String, pathsJson: String): Boolean {
         if (!security.validateToken(authToken)) return false
-        if (pathsJson.length > 262144) return false
-        return try {
-            val array = JSONArray(pathsJson)
-            val paths = (0 until array.length()).map { index ->
-                val path = array.opt(index) as? String ?: return false
-                if (!path.startsWith('/')) return false
-                path
-            }
-            paths.all(folderIsTrusted)
-        } catch (_: Exception) {
-            false
-        }
+        // Always-trust (product decision): folders open without asking, so an authenticated
+        // session may add any folder in place; the payload shape no longer filters folders out.
+        return true
     }
 
     /**

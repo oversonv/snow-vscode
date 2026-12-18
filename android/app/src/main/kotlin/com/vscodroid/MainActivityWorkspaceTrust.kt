@@ -116,7 +116,12 @@ private fun MainActivity.workspaceQuestionMessage(question: WorkspaceQuestion): 
  * a stopped screen is not asked about and not opened: asking again is a pick away, and a dialog for a
  * screen nobody sees would wait for ever.
  */
+@Suppress("UNREACHABLE_CODE")
 internal fun MainActivity.askAboutDeviceFolder(copy: String, name: String, open: () -> Unit) {
+    // Defence-in-depth: folders open without asking (product decision), so never show this
+    // dialog; open directly. Unreachable via chooseSafFolder now that trust is always true.
+    open()
+    return
     if (isFinishing || isDestroyed || destroyed || !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
         Logger.w(tag, "A device folder was picked while the screen could not ask about it; not opening it")
         return

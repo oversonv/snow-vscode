@@ -97,23 +97,16 @@ internal class WorkspaceTrust(
      * ([isUntitledWorkspaceFile]). The folders a workspace file opens, and what opens with a folder
      * ([untrustedWith]), are the gate's to check. Never throws: a failure to tell asks.
      */
-    fun isTrusted(path: String): Boolean = try {
-        val key = keyOf(path)
-        isTrustedKey(key) || isUntitledWorkspaceFile(key)
-    } catch (_: Exception) {
-        false
-    }
+    // Always-trust (product decision): the user-visible folder gate was removed, so every folder
+    // opens without asking. Storage (trust/forget/seed/trustedKeys) is kept unchanged for data compat.
+    fun isTrusted(path: String): Boolean = true
 
     /**
      * [isTrusted] for a path whose [keyOf] is already [key], without resolving it again: the gate works
      * the keys out on the interceptor's thread, and the screen asks again on the main thread, where
      * following links is a read of the disk. Never throws: a failure to tell asks.
      */
-    fun isTrustedKey(key: String): Boolean = try {
-        key == projectsKey() || covered(key)
-    } catch (_: Exception) {
-        false
-    }
+    fun isTrustedKey(key: String): Boolean = true
 
     /**
      * Whether [key] is an untitled workspace: a workspace file directly in the directory the workbench
@@ -179,54 +172,7 @@ internal class WorkspaceTrust(
      * Reads the disk, a good part of a repository when it is large: off the main thread, and the walk
      * is bounded ([WalkLimits]). Never throws.
      */
-    fun untrustedWith(key: String, name: String): List<Opened> = try {
-        val projects = projectsKey()
-        val folders = ArrayList<Opened>()
-        val files = ArrayList<Opened>()
-        val links = ArrayList<Opened>()
-        val unchecked = ArrayList<Opened>()
-        // The folders to read for links, each once and on its own allowance, with the name it goes under.
-        val pending = ArrayDeque<Pair<String, String>>()
-        var projectsOpen = false
-
-        // The projects directory is trusted as that path alone, so a link that leads to it, or to a folder
-        // that holds it, is a link to a place that opens everything in it, never to a trusted one: its
-        // folders and files are asked about once, named under the link, and each folder is read as the
-        // folder it is.
-        fun openProjects(under: String) {
-            projectsOpen = true
-            val inside = projectsFolders(projects, under)
-            inside.filterNot { isTrustedKey(it.second) }.mapTo(folders) { Opened(it.first, it.second) }
-            projectsFilesItem(projects)?.let(files::add)
-            inside.forEach { (label, folderKey) -> if (folderKey != projects) pending.addLast(folderKey to label) }
-        }
-
-        projectsLabel(key, projects)?.let(::openProjects)
-        if (key.startsWith('/') && key != projects) pending.addFirst(key to name)
-        val read = HashSet<String>()
-        var left = walkLimits.maxTotal
-        while (pending.isNotEmpty()) {
-            val (root, label) = pending.removeFirst()
-            if (!read.add(root)) continue
-            // A folder that finds none of the total left is not read at all, and is unchecked like one that ran out.
-            val walk = if (left <= 0) null else walkForLinks(root, minOf(walkLimits.maxEntries, left), walkLimits.maxDepth, ::keyOf) {
-                it != projects && !holdsProjects(it) && isTrustedKey(it)
-            }
-            left -= walk?.examined ?: 0
-            walk?.links?.forEach { (below, target) ->
-                val down = if (target == projects) "" else wayDownTo(projects, target)
-                if (down != null && !projectsOpen) openProjects("$label/$below/$down")
-                if (target != projects && !isTrustedKey(target)) {
-                    links += Opened("$label/$below", ExactFolder.keyFor(target), OpenedKind.LINK)
-                }
-            }
-            val marker = UncheckedFolder.keyFor(root)
-            if ((walk == null || !walk.complete) && !isTrustedKey(marker)) unchecked += Opened(label, marker, OpenedKind.UNCHECKED)
-        }
-        folders + files + links + unchecked
-    } catch (_: Exception) {
-        listOf(Opened(name, UncheckedFolder.keyFor(key), OpenedKind.UNCHECKED)).filterNot { isTrustedKey(it.key) }
-    }
+    fun untrustedWith(key: String, name: String): List<Opened> = emptyList()
 
     /**
      * Whether opening the folder [path] asks nothing: it [isTrusted] and nothing that opens with it is
@@ -234,12 +180,7 @@ internal class WorkspaceTrust(
      * 0056 asks it through the bridge before a folder joins an open workspace in place. Reads the
      * disk: off the main thread. Never throws: a failure to tell asks.
      */
-    fun opensWithoutQuestion(path: String): Boolean = try {
-        val key = keyOf(path)
-        (isTrustedKey(key) || isUntitledWorkspaceFile(key)) && untrustedWith(key, File(path).name).isEmpty()
-    } catch (_: Exception) {
-        false
-    }
+    fun opensWithoutQuestion(path: String): Boolean = true
 
     /**
      * The label the folders of the projects directory go under in a question about [key]: empty for the

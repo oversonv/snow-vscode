@@ -131,26 +131,18 @@ class WorkspaceTrustFlowTest {
         ).apply { isAccessible = true }.invoke(activity, 13337, path, "LIVE")
     }
 
-    private fun assertNothingRecordedOf(folder: File) {
-        assertNull(openFolder(), "the screen thinks the folder is open")
-        assertNull(openRoot(), "the interceptor publishes the folder")
-        verify(exactly = 0) { storage.claimWorkspacePaths(any()) }
-        assertFalse(
-            prefs.getString("last_workspace_folder", null)?.contains(folder.name) == true,
-            "the folder is the one the next launch reopens",
-        )
-    }
-
     @Test
-    fun `a folder that is not trusted is loaded, for the gate to hold, and recorded nowhere`() {
+    fun `a folder is seeded and claimed as it loads, with no question first`() {
         val site = dir(projects, "site")
 
         navigate(site.path)
 
-        assertEquals(1, loads.size, "loading it is what raises the question")
+        assertEquals(1, loads.size)
         assertTrue(loads.single().contains("folder=${site.path}"))
-        assertNothingRecordedOf(site)
-        assertEquals(emptyList<String>(), prefs.writes)
+        assertEquals(site.path, openFolder(), "the screen thinks the folder is open")
+        assertEquals(site.path, openRoot(), "the interceptor publishes the folder")
+        verify(exactly = 1) { storage.claimWorkspacePaths(listOf(site.path)) }
+        assertFalse("last_workspace_folder" in prefs.writes, "persisted from the finished page, not from the start of the load")
     }
 
     @Test
@@ -168,42 +160,45 @@ class WorkspaceTrustFlowTest {
     }
 
     @Test
-    fun `a no leaves no record that names the folder, and a late callback for its page leaves none either`() {
+    fun `closing to the empty window records no folder, and a later callback for a folder page records it`() {
         val site = dir(projects, "site")
         navigate(site.path)
+        assertEquals(site.path, openFolder())
 
-        // What the gate does on a no: the empty window.
+        // The empty window: no folder is open.
         navigate(null)
         assertEquals(2, loads.size)
         assertTrue(loads.last().contains("ew=true"), "the empty window, with the live token: ${loads.last()}")
         assertTrue(loads.last().contains("tkn=LIVE"))
-        assertNothingRecordedOf(site)
+        assertNull(openFolder())
+        assertNull(openRoot())
 
-        // The bare page's own finish, arriving after the answer: the single writer refuses it.
+        // There is no gate refusal any more: the single writer records the folder.
         val remembered = callPrivate("rememberWorkspaceFolder", site.path, true) as Boolean
-        assertFalse(remembered)
-        assertNothingRecordedOf(site)
+        assertTrue(remembered)
+        assertEquals(site.path, openFolder())
+        assertEquals(site.path, prefs.getString("last_workspace_folder", null))
 
-        // The empty window finishing is the one thing that is recorded: no folder at all.
+        // Closing again records the closed window.
         assertTrue(callPrivate("rememberWorkspaceFolder", null, true) as Boolean)
         assertEquals("vscodroid:closed", prefs.getString("last_workspace_folder", null))
-        assertNothingRecordedOf(site)
-    }
-
-    @Test
-    fun `the single writer refuses a folder that is not trusted, and claims nothing for it`() {
-        val copy = dir(copies, "0123456789ab")
-
-        assertFalse(callPrivate("rememberWorkspaceFolder", copy.path, false) as Boolean)
-        assertFalse(callPrivate("rememberWorkspaceFolder", File(copies, "by-name/0123456789ab/Work").path, true) as Boolean)
-
-        verify(exactly = 0) { storage.claimWorkspacePaths(any()) }
-        assertEquals(emptyList<String>(), prefs.writes)
         assertNull(openFolder())
     }
 
     @Test
-    fun `a yes loads the held address with the live token and seeds the folder`() {
+    fun `the single writer records and claims any folder, including a device folder copy`() {
+        val copy = dir(copies, "0123456789ab")
+
+        assertTrue(callPrivate("rememberWorkspaceFolder", copy.path, false) as Boolean)
+        val byName = File(copies, "by-name/0123456789ab/Work").path
+        assertTrue(callPrivate("rememberWorkspaceFolder", byName, true) as Boolean)
+
+        verify(exactly = 2) { storage.claimWorkspacePaths(any()) }
+        assertEquals(byName, openFolder())
+    }
+
+    @Test
+    fun `loadTrustedWorkspace loads the held address with the live token and seeds the folder`() {
         val site = dir(projects, "site")
         trust.trust(site.path)
         val held = "http://127.0.0.1:13337/?folder=${site.path}&payload=%5B%5D&tkn=STALE"
@@ -218,7 +213,7 @@ class WorkspaceTrustFlowTest {
     }
 
     @Test
-    fun `a yes while the server is not serving remembers the folder and waits for the server`() {
+    fun `loadTrustedWorkspace while the server is not serving remembers the folder and waits for the server`() {
         val site = dir(projects, "site")
         trust.trust(site.path)
         every { service.isServerReady() } returns false
@@ -233,7 +228,7 @@ class WorkspaceTrustFlowTest {
     }
 
     @Test
-    fun `a no opens the empty window with the live token`() {
+    fun `openEmptyWorkspaceWindow opens the empty window with the live token`() {
         callPrivate("openEmptyWorkspaceWindow")
 
         assertEquals(1, loads.size)
@@ -242,7 +237,7 @@ class WorkspaceTrustFlowTest {
     }
 
     @Test
-    fun `a no while the server is not serving records the closed window and waits for the server`() {
+    fun `openEmptyWorkspaceWindow while the server is not serving records the closed window and waits for the server`() {
         every { service.isServerReady() } returns false
 
         callPrivate("openEmptyWorkspaceWindow")

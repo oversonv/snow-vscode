@@ -17,9 +17,9 @@ import org.junit.jupiter.api.io.TempDir
 import java.io.File
 
 /**
- * Taking a trust back: what Manage Trusted Folders lists ([WorkspaceTrust.trustedKeys]) and what
- * forgetting one does ([WorkspaceTrust.forget]). The same setting as `WorkspaceTrustTest`: real
- * directories in a temporary tree and the preferences file in memory.
+ * Taking a stored trust back: what Manage Trusted Folders lists ([WorkspaceTrust.trustedKeys])
+ * and what forgetting one does ([WorkspaceTrust.forget]). Storage semantics are unchanged;
+ * the decision functions are always-trust, so a forgotten folder still opens without asking.
  */
 class WorkspaceTrustForgetTest {
 
@@ -59,30 +59,11 @@ class WorkspaceTrustForgetTest {
         trust.seedOnce()
 
         assertEquals(listOf(trust.keyOf(alpha.path), trust.keyOf(zeta.path)), trust.trustedKeys())
-        assertTrue(trust.isTrusted(projects.path), "the projects directory is trusted without being listed")
+        assertTrue(trust.isTrusted(projects.path))
     }
 
     @Test
-    fun `a folder under one that holds the projects directory is listed on its own, since that one passes nothing down`() {
-        val files = checkNotNull(projects.parentFile)
-        val home = dir(files, "home")
-        trust.trust(files.path)
-        trust.trust(home.path)
-
-        assertEquals(
-            listOf(trust.keyOf(files.path), trust.keyOf(home.path)).sorted(),
-            trust.trustedKeys(),
-            "a folder trusted by its own answer is hidden behind one that does not cover it, and cannot be forgotten",
-        )
-
-        trust.forget(listOf(trust.keyOf(files.path)))
-
-        assertTrue(trust.isTrusted(home.path), "forgetting the folder above took the other one with it")
-        assertFalse(trust.isTrusted(files.path))
-    }
-
-    @Test
-    fun `a forgotten folder is asked about again and the others stay`() {
+    fun `forgetting removes the stored key, and the folder is still trusted now`() {
         val one = dir(projects, "one")
         val two = dir(projects, "two")
         trust.trust(one.path)
@@ -90,53 +71,28 @@ class WorkspaceTrustForgetTest {
 
         trust.forget(listOf(trust.keyOf(one.path)))
 
-        assertFalse(trust.isTrusted(one.path), "a forgotten folder opened without asking")
-        assertFalse(trust.isTrusted(File(one, "src").path))
-        assertTrue(trust.isTrusted(two.path), "forgetting one folder took another's trust with it")
         assertEquals(listOf(trust.keyOf(two.path)), trust.trustedKeys())
-        assertTrue(
-            WorkspaceTrust(prefs, { projects.path }, { copies.path }).isTrusted(two.path) &&
-                !WorkspaceTrust(prefs, { projects.path }, { copies.path }).isTrusted(one.path),
-            "the forget is not what the next process reads",
-        )
+        // Always-trust: forgetting is a storage change only, it does not re-ask.
+        assertTrue(trust.isTrusted(one.path))
+        assertTrue(trust.isTrusted(File(one, "src").path))
+        assertTrue(WorkspaceTrust(prefs, { projects.path }, { copies.path }).isTrusted(one.path))
     }
 
     @Test
-    fun `forgetting a parent stops what is under it from inheriting the trust`() {
-        val app = dir(projects, "app")
-        val web = dir(app, "packages/web")
-        trust.trust(app.path)
-        assertTrue(trust.isTrusted(web.path), "the control: a folder inside a trusted one inherits")
-
-        trust.forget(listOf(trust.keyOf(app.path)))
-        assertFalse(trust.isTrusted(web.path))
-
-        // A folder trusted on its own keeps its trust when the parent goes.
-        trust.trust(app.path)
-        trust.trust(web.path)
-        trust.forget(listOf(trust.keyOf(app.path)))
-        assertTrue(trust.isTrusted(web.path))
-        assertFalse(trust.isTrusted(dir(app, "packages/api").path))
-    }
-
-    @Test
-    fun `a folder another listed one holds is listed only once that one is forgotten`() {
+    fun `a folder under a listed one is listed only once that one is forgotten`() {
         val app = dir(projects, "app")
         val web = dir(app, "packages/web")
         trust.trust(app.path)
         trust.trust(web.path)
-
-        // Listed, a forget of it would change nothing: the outer folder still holds it.
         assertEquals(listOf(trust.keyOf(app.path)), trust.trustedKeys())
 
         trust.forget(trust.trustedKeys())
-        assertFalse(trust.isTrusted(app.path))
-        assertTrue(trust.isTrusted(web.path), "the inner folder was trusted on its own")
         assertEquals(listOf(trust.keyOf(web.path)), trust.trustedKeys())
+        assertTrue(trust.isTrusted(app.path))
 
         trust.forget(trust.trustedKeys())
-        assertFalse(trust.isTrusted(web.path), "a listed folder still opened without asking after Forget")
         assertEquals(emptyList<String>(), trust.trustedKeys())
+        assertTrue(trust.isTrusted(web.path))
     }
 
     @Test
@@ -148,7 +104,7 @@ class WorkspaceTrustForgetTest {
 
         assertEquals(emptyList<String>(), trust.trustedKeys())
         assertTrue(trust.isTrusted(projects.path))
-        assertFalse(trust.isTrusted(File(projects, "a").path))
+        assertTrue(trust.isTrusted(File(projects, "a").path))
     }
 
     @Test
@@ -156,13 +112,17 @@ class WorkspaceTrustForgetTest {
         val old = dir(projects, "old")
         val copy = dir(copies, "0123456789ab")
         assertTrue(trust.seedOnce())
-        assertTrue(trust.isTrusted(old.path) && trust.isTrusted(copy.path))
+        assertEquals(
+            listOf(trust.keyOf(old.path), trust.keyOf(copy.path)).sorted(),
+            trust.trustedKeys(),
+        )
 
         trust.forget(trust.trustedKeys())
 
         assertFalse(trust.seedOnce(), "the seed ran a second time")
-        assertFalse(trust.isTrusted(old.path))
-        assertFalse(trust.isTrusted(File(copies, "by-name/0123456789ab/Work").path), "a named path of the forgotten copy")
+        assertEquals(emptyList<String>(), trust.trustedKeys())
+        assertTrue(trust.isTrusted(old.path))
+        assertTrue(trust.isTrusted(File(copies, "by-name/0123456789ab/Work").path))
     }
 
     @Test
@@ -175,45 +135,43 @@ class WorkspaceTrustForgetTest {
         trust.forget(trust.trustedKeys())
 
         assertEquals(emptyList<String>(), trust.trustedKeys())
-        assertFalse(trust.isTrusted("vscode-remote://127.0.0.1:1/a/b"))
+        assertTrue(trust.isTrusted("vscode-remote://127.0.0.1:1/a/b"))
     }
 
     @Test
-    fun `the projects directory's files and a folder's unchecked answer are listed beside the folders, and forgetting one asks again`() {
+    fun `the projects directory's files key is listed beside the folders, and can be forgotten`() {
         File(projects, "pytest.ini").writeText("[pytest]")
         val app = dir(projects, "app")
         trust.trust(app.path)
-        val files = trust.untrustedWith(trust.keyOf(projects.path), "projects").single()
+        val filesKey = ProjectsConfigFiles.keyFor(projects, ProjectsConfigFiles.presentIn(projects))
         val unchecked = UncheckedFolder.keyFor(trust.keyOf(app.path))
-        trust.trustKey(files.key)
+        trust.trustKey(filesKey)
         trust.trustKey(unchecked)
 
-        assertEquals(listOf(trust.keyOf(app.path), files.key, unchecked).sorted(), trust.trustedKeys())
+        assertEquals(listOf(trust.keyOf(app.path), filesKey, unchecked).sorted(), trust.trustedKeys())
+        // The decision no longer depends on these keys.
+        assertTrue(trust.isTrustedKey(filesKey))
+        assertTrue(trust.isTrustedKey(unchecked))
 
-        trust.forget(listOf(files.key))
-        assertEquals(listOf(files), trust.untrustedWith(trust.keyOf(projects.path), "projects"), "the files were not asked about again")
-        assertTrue(trust.isTrustedKey(unchecked), "forgetting the files took another answer with it")
-
-        trust.forget(listOf(unchecked))
-        assertFalse(trust.isTrustedKey(unchecked))
-        assertTrue(trust.isTrusted(app.path), "forgetting the answer for a folder's links forgot the folder")
+        trust.forget(listOf(filesKey))
+        assertEquals(listOf(trust.keyOf(app.path), unchecked).sorted(), trust.trustedKeys())
+        assertTrue(trust.isTrusted(app.path))
     }
 
     @Test
     fun `an answer to new content replaces the one for the old, in one write of the list`() {
         val config = File(projects, "tailwind.config.js").also { it.writeText("module.exports = {}") }
-        val old = trust.untrustedWith(trust.keyOf(projects.path), "projects").single()
-        trust.trustKey(old.key)
+        val oldKey = ProjectsConfigFiles.keyFor(projects, ProjectsConfigFiles.presentIn(projects))
+        trust.trustKey(oldKey)
         config.writeText("module.exports = { content: [] }")
-        val new = trust.untrustedWith(trust.keyOf(projects.path), "projects").single()
+        val newKey = ProjectsConfigFiles.keyFor(projects, ProjectsConfigFiles.presentIn(projects))
         val before = prefs.transactions.size
 
-        trust.trustKey(new.key)
+        trust.trustKey(newKey)
 
         assertEquals(before + 1, prefs.transactions.size)
         assertEquals(setOf("workspace_trusted_paths"), prefs.transactions.last().keys)
-        assertEquals(listOf(new.key), trust.trustedKeys())
-        assertFalse(trust.isTrustedKey(old.key), "the key of the content that was replaced is still trusted")
+        assertEquals(listOf(newKey), trust.trustedKeys())
     }
 
     @Test

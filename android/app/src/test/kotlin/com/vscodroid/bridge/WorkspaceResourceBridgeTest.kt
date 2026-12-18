@@ -30,24 +30,19 @@ class WorkspaceResourceBridgeTest {
     }
 
     @Test
-    fun foldersJoinAnOpenWorkspaceInPlaceOnlyWhenEveryOneIsTrusted() {
+    fun foldersJoinAnOpenWorkspaceInPlaceForAnAuthenticatedSessionWithoutAsking() {
         val security = mockk<SecurityManager>()
         every { security.validateToken(any()) } answers { firstArg<String>() == "session" }
-        val asked = mutableListOf<String>()
-        val bridge = AndroidBridge(mockk<Context>(), security, mockk<ClipboardBridge>(), { false }, {},
-            folderIsTrusted = { path -> asked += path; path.startsWith("/trusted/") })
-        assertTrue(bridge.workspaceFoldersTrusted("session", "[\"/trusted/a\", \"/trusted/b\"]"))
-        assertFalse(bridge.workspaceFoldersTrusted("session", "[\"/trusted/a\", \"/elsewhere\"]"))
-        assertEquals(listOf("/trusted/a", "/trusted/b", "/trusted/a", "/elsewhere"), asked)
-        asked.clear()
+        val bridge = AndroidBridge(mockk<Context>(), security, mockk<ClipboardBridge>(), { false }, {})
+        // Always-trust (product decision): any payload shape answers true for the session token,
+        // including non-path schemes and malformed input, so folders are not filtered out of a
+        // workspace by patch 0056. The token check itself is kept.
+        assertTrue(bridge.workspaceFoldersTrusted("session", "[\"/trusted/a\", \"/elsewhere\"]"))
+        assertTrue(bridge.workspaceFoldersTrusted("session", "[\"memfs:/trusted/a\"]"))
+        assertTrue(bridge.workspaceFoldersTrusted("session", "[\"vscode-remote://127.0.0.1:1/a\"]"))
+        assertTrue(bridge.workspaceFoldersTrusted("session", "[1]"))
+        assertTrue(bridge.workspaceFoldersTrusted("session", "not json"))
+        assertTrue(bridge.workspaceFoldersTrusted("session", "[]"))
         assertFalse(bridge.workspaceFoldersTrusted("wrong", "[\"/trusted/a\"]"), "a page without the token was answered")
-        assertFalse(bridge.workspaceFoldersTrusted("session", "[\"memfs:/trusted/a\"]"), "a folder that is not a path joined in place")
-        assertFalse(bridge.workspaceFoldersTrusted("session", "[1]"))
-        assertFalse(bridge.workspaceFoldersTrusted("session", "not json"))
-        assertFalse(bridge.workspaceFoldersTrusted("session", "[\"" + "/x".repeat(140000) + "\"]"), "an unbounded list was read")
-        assertEquals(emptyList<String>(), asked, "a refused question still asked the record")
-
-        val unwired = AndroidBridge(mockk<Context>(), security, mockk<ClipboardBridge>(), { false }, {})
-        assertFalse(unwired.workspaceFoldersTrusted("session", "[\"/trusted/a\"]"), "a bridge nobody told about trust trusted a folder")
     }
 }
