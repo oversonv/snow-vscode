@@ -1,0 +1,13 @@
+Origin: VSCodroid Bionic
+Label: vscodroid-bionic
+Suite: vscodroid
+Codename: vscodroid
+Architectures: aarch64
+Components: main
+Date: Sat, 19 Dec 2026 17:02:13 +0000
+MD5Sum:
+8aa824a5262a8e3dcb872f1d2961fade dists/vscodroid/main/binary-aarch64/Packages
+785467fcec718f82754c1caa68ab10bd dists/vscodroid/main/binary-aarch64/Packages.gz
+SHA256:
+428ba3a5ee9941e0670cef90667e19e26b7c7508a71c8e5a749ddf01fad5f05b dists/vscodroid/main/binary-aarch64/Packages
+0c319f7ec5ee43c5743b3e9585b1fe475d393dac6c664b8f765c102bb7450f22 dists/vscodroid/main/binary-aarch64/Packages.gz

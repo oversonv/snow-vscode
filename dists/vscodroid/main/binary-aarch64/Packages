@@ -1,0 +1,469 @@
+Package: bash
+Version: 5.3.20
+Architecture: aarch64
+Essential: yes
+Maintainer: Joshua Kahn <tom@termux.dev>
+Installed-Size: 4736
+Depends: libandroid-support, libiconv, readline (>= 8.3)
+Recommends: command-not-found, bash-completion
+Breaks: bash-dev
+Replaces: bash-dev
+Filename: pool/main/bash_5.3.20_aarch64.deb
+Size: 956304
+MD5sum: e47983707287a92823298ae2883316c4
+SHA1: 7cd4b06d218efdb19abeecd04df338a4589f9cd1
+SHA256: 623689b0a8315f08eebb18264fb31ff08df85ae240141cd709b2f2e7b02b6115
+Homepage: https://www.gnu.org/software/bash/
+Description: A sh-compatible shell that incorporates useful features from the Korn shell (ksh) and C shell (csh)
+
+Package: c-ares
+Version: 1.34.9
+Architecture: aarch64
+Maintainer: @termux
+Installed-Size: 1116
+Depends: resolv-conf
+Breaks: c-ares-dev
+Replaces: c-ares-dev
+Filename: pool/main/c-ares_1.34.9_aarch64.deb
+Size: 200092
+MD5sum: 40999e504641f9e4c3f5f8204cec9fea
+SHA1: c849e8d9b14e5a06b8fc76c84505e0fa7d1f228f
+SHA256: 08e6821d19198d46bfd7ba1607cbf07603f79189c9ef104a5f676fcbb5a2120b
+Homepage: https://c-ares.org/
+Description: Library for asynchronous DNS requests (including name resolves)
+
+Package: ca-certificates
+Version: 1:2026.12.03
+Architecture: all
+Maintainer: @termux
+Installed-Size: 232
+Filename: pool/main/ca-certificates_1_2026.12.03_all.deb
+Size: 103900
+MD5sum: 466e20b40a17700729cce5075cd1eec7
+SHA1: 147c33e040832e6ddf71f7d781198b8e28d70532
+SHA256: 6290316b3a952190b701abd364b4cc3a562152e6a0b55a9951edd5b572458f18
+Homepage: https://curl.se/docs/caextract.html
+Description: Common CA certificates
+
+Package: ca-certificates-java
+Version: 1:2026.12.03
+Architecture: all
+Maintainer: @termux
+Installed-Size: 168
+Depends: ca-certificates (= 1:2026.12.03)
+Filename: pool/main/ca-certificates-java_1_2026.12.03_all.deb
+Size: 89288
+MD5sum: 6f6f0ef2059c9acfdda7a9e371d75e0f
+SHA1: 52f800ce0eee04178593dfcaf2392d1ee7ff5695
+SHA256: 123db8388ec369f342eb66dee0935206acfb3c164e54f689025ca8ff39d09d95
+Homepage: https://curl.se/docs/caextract.html
+Description: Common CA certificates (java keystore format)
+
+Package: gdbm
+Version: 1.26-1
+Architecture: aarch64
+Maintainer: @termux
+Installed-Size: 584
+Depends: readline
+Breaks: gdbm-dev
+Replaces: gdbm-dev
+Filename: pool/main/gdbm_1.26-1_aarch64.deb
+Size: 150452
+MD5sum: e09c5bcc6586513b6e1c241b445b0437
+SHA1: 493b6698cb2881fc40447411ce60f394daf06aa2
+SHA256: 3f9b125c32521d0ae4efbb09e892e3dbfbbffc1707793eedffbdb94dc261ca21
+Homepage: https://www.gnu.org.ua/software/gdbm/
+Description: Library of database functions that use extensible hashing
+
+Package: gdbm-static
+Version: 1.26-1
+Architecture: aarch64
+Maintainer: @termux
+Installed-Size: 188
+Depends: gdbm (= 1.26-1)
+Filename: pool/main/gdbm-static_1.26-1_aarch64.deb
+Size: 32048
+MD5sum: f067315edb7ef70e2f7e720360ffceb9
+SHA1: d7add734de53c92d2d09430769ace6c0b5f5fe04
+SHA256: 31c57299260ba1e76262274588670ed4b04f7aa9f6a07ccfcabe915677436fd4
+Homepage: https://www.gnu.org.ua/software/gdbm/
+Description: Static libraries for gdbm
+
+Package: git
+Version: 2.56.1-1
+Architecture: aarch64
+Maintainer: Joshua Kahn <tom@termux.dev>
+Installed-Size: 25088
+Depends: libcurl, libexpat, libiconv, less, openssl, pcre2, zlib
+Recommends: openssh
+Suggests: perl
+Filename: pool/main/git_2.56.1-1_aarch64.deb
+Size: 4555160
+MD5sum: 73e37f927973db62e95a70ec4b2d1a44
+SHA1: b7c7d58b0b6512c2d2336d2ffb69c3aed0334947
+SHA256: 411507df03332da5801f382e3b26dc5ef7c31827b34760783f05a8c2acd20bf6
+Homepage: https://git-scm.com/
+Description: Fast, scalable, distributed revision control system
+
+Package: git-gitk
+Version: 2.56.1-1
+Architecture: all
+Maintainer: Joshua Kahn <tom@termux.dev>
+Installed-Size: 988
+Depends: tk, git (= 2.56.1-1)
+Filename: pool/main/git-gitk_2.56.1-1_all.deb
+Size: 145552
+MD5sum: 26a587a13049c9dcda7caf237df4728c
+SHA1: 18bf4a8ebe58cf1f4e43e2b3c4123c1b141363a0
+SHA256: 4c7c91ee33aeb49abd37632e696dacb9c43d33fdf8609a5ee46f4bdc1e4d9cea
+Homepage: https://git-scm.com/
+Description: Git repository browser
+
+Package: git-gui
+Version: 2.56.1-1
+Architecture: all
+Maintainer: Joshua Kahn <tom@termux.dev>
+Installed-Size: 1564
+Depends: tk, git (= 2.56.1-1)
+Filename: pool/main/git-gui_2.56.1-1_all.deb
+Size: 215584
+MD5sum: e15200b54d1cc35ec4b848a08ae60808
+SHA1: 659a8c27747b2b9c163dd24e5caa7ad7a769d5e1
+SHA256: e9b18be30de24c55cd7a8449516b626840d45a01f644de28cc841c7139bdac99
+Homepage: https://git-scm.com/
+Description: A graphical interface to Git
+
+Package: git-svn
+Version: 2.56.1-1
+Architecture: all
+Maintainer: Joshua Kahn <tom@termux.dev>
+Installed-Size: 320
+Depends: subversion-perl, git (= 2.56.1-1)
+Filename: pool/main/git-svn_2.56.1-1_all.deb
+Size: 75568
+MD5sum: 964cc447dff5234ff609e8000d5bcb9b
+SHA1: c23f5142493a956cb88658d952d59884da74b171
+SHA256: 0a112ca761a557131f7de6067403b5795a20fc2b3ec493e0fad601381b796a48
+Homepage: https://git-scm.com/
+Description: Convert between Git and Subversion repositories
+
+Package: gnupg
+Version: 2.5.25
+Architecture: aarch64
+Maintainer: @termux
+Installed-Size: 5648
+Depends: libassuan, libbz2, libgcrypt, libgnutls, libgpg-error, libksba, libnpth, libsqlite, readline, pinentry, resolv-conf, zlib
+Suggests: scdaemon
+Conflicts: gnupg2 (<< 2.2.9-1), dirmngr (<< 2.2.17-1)
+Replaces: gnupg2 (<< 2.2.9-1), dirmngr (<< 2.2.17-1)
+Filename: pool/main/gnupg_2.5.25_aarch64.deb
+Size: 1439792
+MD5sum: d10a218ac649cda552cdcb96f5187d39
+SHA1: 3730bee81c669e943220a995c2c4fe54e4dad1d3
+SHA256: 5f01c4eda7238885123688e616cf755b5279a5c0c879549da646b47427b6b9f8
+Homepage: https://www.gnupg.org/
+Description: Implementation of the OpenPGP standard for encrypting and signing data and communication
+
+Package: gpgv
+Version: 2.5.25
+Architecture: aarch64
+Maintainer: @termux
+Installed-Size: 528
+Depends: libassuan, libbz2, libgcrypt, libgpg-error, libnpth, zlib
+Filename: pool/main/gpgv_2.5.25_aarch64.deb
+Size: 197444
+MD5sum: 8fdfff9285c3dbeedafc8019f8585945
+SHA1: e155ce48a0bc58c630ee58486a75352e82992e3c
+SHA256: bf0c5521b5270b8dbb892029bcef55f4e6301f438a5a14d85573f5595378f98d
+Homepage: https://www.gnupg.org/
+Description: GNU privacy guard - signature verification tool
+
+Package: krb5
+Version: 1.22.3
+Architecture: aarch64
+Maintainer: @termux
+Installed-Size: 3956
+Depends: libandroid-support, libandroid-glob, libresolv-wrapper, readline, openssl, libdb
+Breaks: krb5-dev
+Replaces: krb5-dev
+Filename: pool/main/krb5_1.22.3_aarch64.deb
+Size: 903368
+MD5sum: 8f712e32b03eaac3032ddd70eba5c701
+SHA1: 2571ce3e34fa3986301f8e48ca9fd229984849f5
+SHA256: 5600d63ef10978d28563363c1df183f5608aea51a1f5b8490e2aa127da729455
+Homepage: https://web.mit.edu/kerberos
+Description: The Kerberos network authentication system
+
+Package: ldns
+Version: 1.9.2
+Architecture: aarch64
+Maintainer: @termux
+Installed-Size: 2880
+Depends: openssl, resolv-conf
+Breaks: ldns-dev
+Replaces: ldns-dev
+Filename: pool/main/ldns_1.9.2_aarch64.deb
+Size: 305160
+MD5sum: 67c83bad02ac22f4fa2a0d01132a7f90
+SHA1: cf8d516d8ad2f8f987bdd54992befc20d0b192fd
+SHA256: 5ebac2a7804e55bdbf39c7615f685740239f970e0ed351804d758365036c86f1
+Homepage: https://www.nlnetlabs.nl/projects/ldns/
+Description: Library for simplifying DNS programming and supporting recent and experimental RFCs
+
+Package: ldns-static
+Version: 1.9.2
+Architecture: aarch64
+Maintainer: @termux
+Installed-Size: 692
+Depends: ldns (= 1.9.2)
+Filename: pool/main/ldns-static_1.9.2_aarch64.deb
+Size: 134552
+MD5sum: f4f73dbc80842114528f3ea764ba62ef
+SHA1: 30d4e203f26f37465f32f6ce39b58e3d9bab232f
+SHA256: 2cde5be8f84f4beaa61425f0d305684acab433463d5eb4ee9d35fbdee2f4f9e8
+Homepage: https://www.nlnetlabs.nl/projects/ldns/
+Description: Static libraries for ldns
+
+Package: libedit
+Version: 20260512-3.1-0
+Architecture: aarch64
+Maintainer: @termux
+Installed-Size: 316
+Depends: ncurses
+Breaks: libedit-dev
+Replaces: libedit-dev
+Filename: pool/main/libedit_20260512-3.1-0_aarch64.deb
+Size: 87872
+MD5sum: 8cf17cdafeafab3d03690671ee2c65d6
+SHA1: 01532a5aa6b30da8522b5d68242aa3055591547b
+SHA256: 9cb30b56f0dce19e0625965ac116b04aa5684695c17f5a52f6da37ad3cb0372e
+Homepage: https://thrysoee.dk/editline/
+Description: Library providing line editing, history, and tokenization functions
+
+Package: libedit-static
+Version: 20260512-3.1-0
+Architecture: aarch64
+Maintainer: @termux
+Installed-Size: 388
+Depends: libedit (= 20260512-3.1-0)
+Filename: pool/main/libedit-static_20260512-3.1-0_aarch64.deb
+Size: 77316
+MD5sum: 6c7fdb5e9d23c4056a8579ecfdc1e69f
+SHA1: 6a9bde2ceef634cbb3f9345d841d7a0e62a97cf4
+SHA256: d3d9dd03eaf2c19e66bc7fc1a790b9a04c48cc6c91f5eb5a950789f010cbb14d
+Homepage: https://thrysoee.dk/editline/
+Description: Static libraries for libedit
+
+Package: libsodium
+Version: 1.0.22-1
+Architecture: aarch64
+Maintainer: @termux
+Installed-Size: 724
+Breaks: libsodium-dev
+Replaces: libsodium-dev
+Filename: pool/main/libsodium_1.0.22-1_aarch64.deb
+Size: 150848
+MD5sum: 891dece1231daa9834811dfae0841b55
+SHA1: 0cdbc48082fa506341c8576f2462b975c98492fb
+SHA256: b230162893336d40859aa25b6c342f882381256c3ece7086b746ae3b1b838716
+Homepage: https://libsodium.org/
+Description: Network communication, cryptography and signaturing library
+
+Package: libsodium-static
+Version: 1.0.22-1
+Architecture: aarch64
+Maintainer: @termux
+Installed-Size: 648
+Depends: libsodium (= 1.0.22-1)
+Filename: pool/main/libsodium-static_1.0.22-1_aarch64.deb
+Size: 150700
+MD5sum: 10a360150f7e7a4892f48cb4ac1eb295
+SHA1: 7ab5f1dcaf217fa7d0888e498a4e2ee709d5d78e
+SHA256: 87d1a6e68fb70a2968cf4e0b7c041ae28fe490c67dd0015dc238fbd9fe4d7b49
+Homepage: https://libsodium.org/
+Description: Static libraries for libsodium
+
+Package: libzmq
+Version: 4.3.5-2
+Architecture: aarch64
+Maintainer: @termux
+Installed-Size: 1012
+Depends: libc++, libsodium
+Breaks: libzmq-dev
+Replaces: libzmq-dev
+Filename: pool/main/libzmq_4.3.5-2_aarch64.deb
+Size: 322596
+MD5sum: 0372e10cb8846e5122b0d486ca62af39
+SHA1: 044a9507acab158123abafe7881d78ff22f2db3e
+SHA256: 73930355252c95786ee7787660f46bdf57b45ec765f535533c717a9240021a03
+Homepage: https://zeromq.org/
+Description: Fast messaging system built on sockets. C and C++ bindings. aka 0MQ, ZMQ.
+
+Package: libzmq-static
+Version: 4.3.5-2
+Architecture: aarch64
+Maintainer: @termux
+Installed-Size: 3484
+Depends: libzmq (= 4.3.5-2)
+Filename: pool/main/libzmq-static_4.3.5-2_aarch64.deb
+Size: 366664
+MD5sum: 5ef9e529302e20e190c303c260ff6f19
+SHA1: 5ff6ade9551c6562fbbae5098dd806cb78ec9711
+SHA256: 4746cd1655ed4cd62fb3f78802a60ac3ce0905744baccc892eadcedd4f0b4582
+Homepage: https://zeromq.org/
+Description: Static libraries for libzmq
+
+Package: make
+Version: 4.4.1-1
+Architecture: aarch64
+Maintainer: @termux
+Installed-Size: 944
+Conflicts: make-guile
+Breaks: make-dev
+Replaces: make-dev
+Filename: pool/main/make_4.4.1-1_aarch64.deb
+Size: 240548
+MD5sum: 83d0a6e8e25b8f8ce1009b32f8cc32fd
+SHA1: ab1f596fe7bb72408ce0751ae6209d901bc3436b
+SHA256: e14806e89281e2ca3ddcf466b16d4f1cd52a9e31724fe44a6e81ca31c21e5e9d
+Homepage: https://www.gnu.org/software/make/
+Description: Tool to control the generation of non-source files from source files
+
+Package: nodejs-lts
+Version: 24.23.0
+Architecture: aarch64
+Maintainer: Yaksh Bariya <thunder-coding@termux.dev>
+Installed-Size: 48032
+Depends: libc++, openssl, c-ares, libicu, libsqlite, zlib
+Recommends: npm
+Suggests: clang, make, pkg-config, python
+Conflicts: nodejs, nodejs-current
+Breaks: nodejs-dev
+Replaces: nodejs-current, nodejs-dev
+Filename: pool/main/nodejs-lts_24.23.0_aarch64.deb
+Size: 10024000
+MD5sum: 456c2698e243465064a8afd63325a42d
+SHA1: ee0dff6f572960a4dad1536ed6fb388ab82ba435
+SHA256: 790b02435cde3004a60222cc55ca1580bd084ebf040aaea2f15add612cf22081
+Homepage: https://nodejs.org/
+Description: Open Source, cross-platform JavaScript runtime environment
+
+Package: openssh
+Version: 10.6p2
+Architecture: aarch64
+Maintainer: Joshua Kahn <tom@termux.dev>
+Installed-Size: 6368
+Depends: krb5, ldns, libandroid-support, libedit, openssh-sftp-server, openssl, termux-auth, zlib
+Suggests: termux-services
+Conflicts: dropbear
+Filename: pool/main/openssh_10.6p2_aarch64.deb
+Size: 969952
+MD5sum: 0fc19a4bdeaf4f26f4722a488174a615
+SHA1: c520de4b4e8a5fb8e1edbe0d32e036639057bb43
+SHA256: e4028609c4d756bb1e389c566782e0f669ffe6529da636ba9618f58e131a034e
+Homepage: https://www.openssh.com/
+Description: Secure shell for logging into a remote machine
+
+Package: openssh-sftp-server
+Version: 10.6p2
+Architecture: aarch64
+Maintainer: Joshua Kahn <tom@termux.dev>
+Installed-Size: 188
+Depends: libandroid-support
+Breaks: openssh (<= 9.9p2-1)
+Replaces: openssh (<= 9.9p2-1)
+Filename: pool/main/openssh-sftp-server_10.6p2_aarch64.deb
+Size: 56652
+MD5sum: 64039c2b3bcd5c926841e3fbc2d4388e
+SHA1: a26f5e67f2ca7cba50fb636a52d30d1524b02ae4
+SHA256: 37770dff05edcd0679352bb620aa148f4d14ce347fe1eeeaf7310c86f7ec6372
+Homepage: https://www.openssh.com/
+Description: OpenSSH SFTP server subsystem
+
+Package: ripgrep
+Version: 16.0.0
+Architecture: aarch64
+Maintainer: @termux
+Installed-Size: 5072
+Depends: pcre2
+Recommends: brotli, lz4
+Filename: pool/main/ripgrep_16.0.0_aarch64.deb
+Size: 1239416
+MD5sum: c3e702cd095c5499f8efd9e39932e1dc
+SHA1: 4e3b5e11ebb82c5fdff18fab61361affd3b723a3
+SHA256: 6ff42c91ad5e950c2b861fa6d961626647d60d4b55354e5c4d2fae6fab9cd1af
+Homepage: https://github.com/BurntSushi/ripgrep
+Description: Search tool like grep and The Silver Searcher
+
+Package: scdaemon
+Version: 2.5.25
+Architecture: aarch64
+Maintainer: @termux
+Installed-Size: 516
+Depends: libgcrypt, libksba, libgpg-error, libassuan, libnpth, libusb, gnupg (= 2.5.25)
+Conflicts: gnupg (<< 2.3.3-2)
+Replaces: gnupg (<< 2.3.3-2)
+Filename: pool/main/scdaemon_2.5.25_aarch64.deb
+Size: 186212
+MD5sum: fcf58f769b25521c04ece6ee39ca9b2e
+SHA1: a5cdca4efec37c27726f02ec2e2e5033cb7da8ac
+SHA256: dbdc5461b323bf361ddddeeabb17c877b5d7a0a87f427d13ac82ffe74c203897
+Homepage: https://www.gnupg.org/
+Description: Daemon invoked by gpg to manage smartcards
+
+Package: termux-exec
+Version: 1:2.5.0-1
+Architecture: aarch64
+Essential: yes
+Maintainer: @termux
+Installed-Size: 2092
+Filename: pool/main/termux-exec_1_2.5.0-1_aarch64.deb
+Size: 286660
+MD5sum: cb4bcb2f3741dfe449d6f3f3959ad724
+SHA1: f31da1785cde63bcef03683bfb9241e60472dedc
+SHA256: 3a9dbce577a710dc9e827e23a107e66c8cdfcd37aabcb8df36d523b9bb558a28
+Homepage: https://github.com/termux/termux-exec-package
+Description: Utils and libraries for Termux exec including a LD_PRELOAD shared library for proper functioning of the Termux execution environment
+
+Package: termux-exec-static
+Version: 1:2.5.0-1
+Architecture: aarch64
+Maintainer: @termux
+Installed-Size: 76
+Depends: termux-exec (= 1:2.5.0-1)
+Filename: pool/main/termux-exec-static_1_2.5.0-1_aarch64.deb
+Size: 10572
+MD5sum: 00154cfb8b8a8da0b1d486165ccc461c
+SHA1: 4862f97aa4c4bbb0c4760122652b0dd37e6aae7a
+SHA256: c4dae59695e65ed05e7e40e489d556bc20db78506c66d992845abb3cb4568d86
+Homepage: https://github.com/termux/termux-exec-package
+Description: Static libraries for termux-exec
+
+Package: termux-keyring
+Version: 3.15
+Architecture: all
+Essential: yes
+Maintainer: @termux
+Installed-Size: 196
+Filename: pool/main/termux-keyring_3.15_all.deb
+Size: 47724
+MD5sum: bb159cae5f0a3ba2fc6c4e3ba31b2d6a
+SHA1: b70da53973ecd883c9dfc380ffffa5f4614eaf57
+SHA256: 363ad601283a33b78544953116080e630988ebd8cc004d77f82b1b79cdc2200b
+Homepage: https://github.com/termux
+Description: GPG public keys for the official Termux repositories
+
+Package: tmux
+Version: 3.8a
+Architecture: aarch64
+Maintainer: Joshua Kahn <tom@termux.dev>
+Installed-Size: 1384
+Depends: ncurses, libevent, libandroid-support, libandroid-glob, utf8proc
+Filename: pool/main/tmux_3.8a_aarch64.deb
+Size: 450056
+MD5sum: 53c873426faee7776af19d4e05dc9a96
+SHA1: 96f2c33db93cbea2b68ff05d93d960466dcc15a4
+SHA256: 96397424d37ce8319552b55eb59872ac6857c9e262196051aaaeee82b284ec88
+Homepage: https://tmux.github.io/
+Description: Terminal multiplexer
+
